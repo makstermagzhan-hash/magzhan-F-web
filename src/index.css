@@ -1,57 +1,49 @@
 ﻿@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --bg: #0c0907;
-  --surface: #17110c;
-  --surface-2: #241a12;
-  --card: #17110c;
-  --text: #fbf6ee;
-  --muted: #c2b29b;
-  --gold: #e5a93c;
-  --gold-bright: #ffd166;
+  --bg: #120c07;
+  --surface: #1d130b;
+  --surface-2: #2b1c10;
+  --card: #1d130b;
+  --text: #fdf7ec;
+  --muted: #d4c2a5;
+  --gold: #eab043;
+  --gold-bright: #ffd670;
   --terracotta: #b84a1e;
-  --turquoise: #1d9a8e;
-  --border: rgba(229, 169, 60, 0.28);
-  --border-strong: rgba(229, 169, 60, 0.65);
+  --turquoise: #1fa396;
+  --border: rgba(234, 176, 67, 0.34);
+  --border-strong: rgba(234, 176, 67, 0.72);
 
-  /* Қошқармүйіз ою-өрнек SVG фоны */
-  --koshkar-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23e5a93c' stroke-width='1.5' stroke-opacity='0.11'%3E%3Cpath d='M60 12 C42 12 32 26 42 38 C48 45 58 40 54 32 C51 26 44 28 46 33 M60 12 C78 12 88 26 78 38 C72 45 62 40 66 32 C69 26 76 28 74 33'/%3E%3Cpath d='M60 108 C42 108 32 94 42 82 C48 75 58 80 54 88 C51 94 44 92 46 87 M60 108 C78 108 88 94 78 82 C72 75 62 80 66 88 C69 94 76 92 74 87'/%3E%3Cpath d='M12 60 C12 42 26 32 38 42 C45 48 40 58 32 54 C26 51 28 44 33 46 M12 60 C12 78 26 88 38 78 C45 72 40 62 32 66 C26 69 28 76 33 74'/%3E%3Cpath d='M108 60 C108 42 94 32 82 42 C75 48 80 58 88 54 C94 51 92 44 87 46 M108 60 C108 78 94 88 82 78 C75 72 80 62 88 66 C94 69 92 76 87 74'/%3E%3Cpolygon points='60,46 74,60 60,74 46,60'/%3E%3C/g%3E%3C/svg%3E");
+  /* Тек қазақ ою-өрнегі: Қошқармүйіз + Тұмарша + Ромб өрнектері */
+  --koshkar-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23eab043' stroke-opacity='0.22' stroke-width='1.6'%3E%3C!-- Орталық тұмарша ромбы --%3E%3Cpolygon points='80,52 108,80 80,108 52,80' stroke='%23ffd670' stroke-opacity='0.26'/%3E%3Cpolygon points='80,64 96,80 80,96 64,80' stroke='%231fa396' stroke-opacity='0.24'/%3E%3Ccircle cx='80' cy='80' r='5' fill='%23eab043' fill-opacity='0.28'/%3E%3C!-- Жоғарғы қошқармүйіз --%3E%3Cpath d='M80 48 C64 48 54 34 62 22 C68 14 78 20 74 28 C72 33 66 31 68 27'/%3E%3Cpath d='M80 48 C96 48 106 34 98 22 C92 14 82 20 86 28 C88 33 94 31 92 27'/%3E%3C!-- Төменгі қошқармүйіз --%3E%3Cpath d='M80 112 C64 112 54 126 62 138 C68 146 78 140 74 132 C72 127 66 129 68 133'/%3E%3Cpath d='M80 112 C96 112 106 126 98 138 C92 146 82 140 86 132 C88 127 94 129 92 133'/%3E%3C!-- Сол жақ қошқармүйіз --%3E%3Cpath d='M48 80 C48 64 34 54 22 62 C14 68 20 78 28 74 C33 72 31 66 27 68'/%3E%3Cpath d='M48 80 C48 96 34 106 22 98 C14 92 20 82 28 86 C33 88 31 94 27 92'/%3E%3C!-- Оң жақ қошқармүйіз --%3E%3Cpath d='M112 80 C112 64 126 54 138 62 C146 68 140 78 132 74 C127 72 129 66 133 68'/%3E%3Cpath d='M112 80 C112 96 126 106 138 98 C146 92 140 82 132 86 C127 88 129 94 133 92'/%3E%3C!-- Бұрыштық сыңармүйіздер --%3E%3Cpath d='M0 0 Q24 8 20 28 T40 40' stroke='%23b84a1e' stroke-opacity='0.24'/%3E%3Cpath d='M160 0 Q136 8 140 28 T120 40' stroke='%23b84a1e' stroke-opacity='0.24'/%3E%3Cpath d='M0 160 Q24 152 20 132 T40 120' stroke='%23b84a1e' stroke-opacity='0.24'/%3E%3Cpath d='M160 160 Q136 152 140 132 T120 120' stroke='%23b84a1e' stroke-opacity='0.24'/%3E%3C/g%3E%3C/svg%3E");
 
-  /* Оюлы жиек сызығы */
-  --oyu-border: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='18' viewBox='0 0 80 18'%3E%3Cpath d='M0 9 C10 1 18 1 20 9 C22 17 30 17 40 9 C50 1 58 1 60 9 C62 17 70 17 80 9' fill='none' stroke='%23e5a93c' stroke-width='1.8' stroke-opacity='0.6'/%3E%3Ccircle cx='20' cy='9' r='2.2' fill='%23ffd166' fill-opacity='0.75'/%3E%3Ccircle cx='60' cy='9' r='2.2' fill='%23ffd166' fill-opacity='0.75'/%3E%3C/svg%3E");
+  --oyu-border: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='18' viewBox='0 0 96 18'%3E%3Cpath d='M0 9 C12 1 20 1 24 9 C28 17 36 17 48 9 C60 1 68 1 72 9 C76 17 84 17 96 9' fill='none' stroke='%23eab043' stroke-width='2' stroke-opacity='0.75'/%3E%3Ccircle cx='24' cy='9' r='2.5' fill='%23ffd670'/%3E%3Ccircle cx='72' cy='9' r='2.5' fill='%231fa396'/%3E%3C/svg%3E");
 }
 
 [data-theme='light'],
 body.light {
-  --bg: #f8f1e4;
-  --surface: #fffaf0;
-  --surface-2: #f2e4cc;
-  --card: #fffaf0;
-  --text: #23170d;
-  --muted: #6b533b;
+  --bg: #f7efe0;
+  --surface: #fff9ee;
+  --surface-2: #efe1c6;
+  --card: #fff9ee;
+  --text: #24160b;
+  --muted: #6b5239;
   --gold: #b87414;
-  --gold-bright: #9c5d08;
-  --border: rgba(184, 116, 20, 0.3);
-  --border-strong: rgba(184, 116, 20, 0.7);
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
+  --gold-bright: #965906;
+  --border: rgba(184, 116, 20, 0.34);
+  --border-strong: rgba(184, 116, 20, 0.72);
 }
 
 body {
   font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   background-color: var(--bg);
-  background-image: var(--koshkar-pattern);
+  background-image:
+    radial-gradient(circle at 15% 12%, rgba(234, 176, 67, 0.12), transparent 38%),
+    radial-gradient(circle at 85% 22%, rgba(184, 74, 30, 0.13), transparent 40%),
+    radial-gradient(circle at 50% 85%, rgba(31, 163, 150, 0.1), transparent 45%),
+    var(--koshkar-pattern);
   background-repeat: repeat;
+  background-size: auto, auto, auto, 160px 160px;
   background-attachment: fixed;
   color: var(--text);
   line-height: 1.55;
@@ -730,3 +722,4 @@ body.light .zp-hero h1 {
     padding: 32px 20px 24px;
   }
 }
+
