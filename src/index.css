@@ -664,3 +664,47 @@ textarea {
     grid-template-columns: 1fr;
   }
 }
+
+/* ================= ТӨБЕДЕГІ НАВИГАЦИЯҒА ҰҚСАС САНАТ КАПСУЛАСЫ ================= */
+.zp-cat-capsule {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  margin-bottom: 28px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 22px 6px 22px 6px;
+  background: var(--surface);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+}
+
+.zp-cat-capsule button {
+  height: 36px;
+  padding: 0 15px;
+  border: 1px solid transparent;
+  border-radius: 15px 4px 15px 4px;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.zp-cat-capsule button:hover {
+  color: var(--gold-bright);
+  background: rgba(229, 169, 60, 0.14);
+  border-color: var(--border);
+  transform: translateY(-1px);
+}
+
+.zp-cat-capsule button.is-on {
+  background: linear-gradient(135deg, #e5a93c 0%, #c87d1c 100%);
+  color: #140d07;
+  font-weight: 800;
+  border-color: #ffd166;
+  box-shadow: 0 4px 14px rgba(229, 169, 60, 0.4);
+}

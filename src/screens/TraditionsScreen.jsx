@@ -1,52 +1,87 @@
 ﻿import React, { useState } from 'react';
-import { TRADITIONS, CATEGORIES } from '../data/traditions.js';
-import Field from '../components/Field.jsx';
+import { CATEGORIES } from '../data/traditions.js';
+import { useAdminData } from '../store/AdminDataContext.jsx';
 import TraditionCard from '../components/TraditionCard.jsx';
 
 export default function TraditionsScreen({ openDetails }) {
-  const [search, setSearch] = useState('');
-  const [category, setCategory] = useState('Барлығы');
+  const { traditions } = useAdminData();
+  const [query, setQuery] = useState('');
+  const [activeCat, setActiveCat] = useState('Барлығы');
 
-  const filtered = TRADITIONS.filter((item) => {
-    const matchCat = category === 'Барлығы' || item.category === category;
-    const q = search.toLowerCase().trim();
-    const matchSearch =
-      item.title.toLowerCase().includes(q) ||
-      item.shortDesc.toLowerCase().includes(q);
-    return matchCat && matchSearch;
+  const filtered = traditions.filter((t) => {
+    const matchCat = activeCat === 'Барлығы' || t.category === activeCat;
+    const q = query.trim().toLowerCase();
+    const matchQuery =
+      !q ||
+      t.title.toLowerCase().includes(q) ||
+      (t.shortDesc && t.shortDesc.toLowerCase().includes(q));
+    return matchCat && matchQuery;
   });
 
   return (
-    <div className="main-wrap">
-      <h2 style={{ marginBottom: '14px' }}>Барлық дәстүрлер ({filtered.length})</h2>
+    <div className="zp-offset">
+      <div className="main-wrap">
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            gap: '14px',
+            marginBottom: '20px',
+          }}
+        >
+          <h1 style={{ fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', fontWeight: 800, color: 'var(--gold-bright)' }}>
+            Барлық дәстүрлер ({filtered.length})
+          </h1>
 
-      <Field
-        value={search}
-        onChange={setSearch}
-        placeholder="Дәстүр атауы бойынша іздеу..."
-      />
-
-      <div className="chips">
-        {CATEGORIES.map((cat) => (
-          <button
-            key={cat}
-            className={`chip ${category === cat ? 'active' : ''}`}
-            onClick={() => setCategory(cat)}
-          >
-            {cat}
-          </button>
-        ))}
-      </div>
-
-      {filtered.length === 0 ? (
-        <p style={{ color: 'var(--muted)' }}>Сұраныс бойынша ештеңе табылмады.</p>
-      ) : (
-        <div className="grid">
-          {filtered.map((item) => (
-            <TraditionCard key={item.id} item={item} onSelect={openDetails} />
-          ))}
+          <input
+            type="search"
+            placeholder="Дәстүр атауы бойынша іздеу..."
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            style={{ width: '100%', maxWidth: '340px' }}
+          />
         </div>
-      )}
+
+        {/* Төбедегі навигация сияқты оюлы капсула ішіндегі 8 санат батырмалары */}
+        <div className="zp-cat-capsule">
+          {CATEGORIES.map((cat) => {
+            const isOn = activeCat === cat;
+            return (
+              <button
+                key={cat}
+                type="button"
+                className={isOn ? 'is-on' : ''}
+                onClick={() => setActiveCat(cat)}
+              >
+                {cat}
+              </button>
+            );
+          })}
+        </div>
+
+        {filtered.length === 0 ? (
+          <div
+            style={{
+              textAlign: 'center',
+              padding: '48px 20px',
+              background: 'var(--surface)',
+              border: '1px solid var(--border)',
+              borderRadius: '22px 6px 22px 6px',
+              color: 'var(--muted)',
+            }}
+          >
+            Сұраныс бойынша дәстүр табылмады. Іздеу сөзін өзгертіп көріңіз.
+          </div>
+        ) : (
+          <div className="grid">
+            {filtered.map((item) => (
+              <TraditionCard key={item.id} item={item} onSelect={openDetails} />
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   );
 }
