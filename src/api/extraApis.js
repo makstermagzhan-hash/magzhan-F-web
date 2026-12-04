@@ -1,4 +1,4 @@
-﻿// 1. Фондық күй/әуен API (Wikimedia Commons API + қазақша күй атаулары)
+﻿// 1. Фондық күй/әуен API
 const FALLBACK_TRACKS = [
   {
     title: 'Құрманғазы — Адай',
@@ -7,10 +7,6 @@ const FALLBACK_TRACKS = [
   {
     title: 'Құрманғазы — Сарыарқа',
     url: 'https://upload.wikimedia.org/wikipedia/commons/a/a3/Kurmangazy_-_Saryarka.ogg',
-  },
-  {
-    title: 'Тәттімбет — Сарыжайлау',
-    url: 'https://upload.wikimedia.org/wikipedia/commons/4/4e/Kurmangazy_-_Adai.ogg',
   },
 ];
 
@@ -52,7 +48,6 @@ export async function fetchBackgroundMusic() {
   }
 }
 
-// Нақты уақыт API арқылы бүгінгі күнді (ДД.ММ.ЖЖЖЖ) алу
 export async function fetchTodayDateKz() {
   const formatLocal = (dateObj) => {
     const dd = String(dateObj.getDate()).padStart(2, '0');
@@ -60,7 +55,6 @@ export async function fetchTodayDateKz() {
     const yyyy = dateObj.getFullYear();
     return `${dd}.${mm}.${yyyy}`;
   };
-
   try {
     const res = await fetch('https://worldtimeapi.org/api/timezone/Asia/Almaty');
     if (res.ok) {
@@ -71,7 +65,6 @@ export async function fetchTodayDateKz() {
       }
     }
   } catch {}
-
   return formatLocal(new Date());
 }
 
@@ -118,7 +111,7 @@ export async function fetchCulturalNews() {
     const q = queries[new Date().getDate() % queries.length];
     const url = `https://kk.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(
       q
-    )}&gsrlimit=4&prop=extracts|pageimages|info&exintro=1&explaintext=1&exsentences=2&inprop=url&pithumbsize=400&format=json&origin=*`;
+    )}&gsrlimit=4&prop=extracts|pageimages|info&exintro=1&explaintext=1&exsentences=2&inprop=url&pithumbsize=500&format=json&origin=*`;
     const res = await fetch(url);
     if (!res.ok) return [];
     const data = await res.json();
@@ -129,34 +122,40 @@ export async function fetchCulturalNews() {
       summary: p.extract || 'Қазақ халқының мәдени мұрасы мен ұлттық құндылықтары туралы мақала.',
       image: p.thumbnail?.source || null,
       url: p.fullurl || `https://kk.wikipedia.org/wiki/${encodeURIComponent(p.title)}`,
-      tag: 'Мәдени лента',
     }));
   } catch {
     return [];
   }
 }
 
-// 4. Күнтізбе API
+// 4. Күнтізбе API (Алдағы 5 мереке толық шығуы үшін биылғы және келесі жылғы даталарды біріктіреді)
 export async function fetchKazakhstanCalendar() {
   const year = new Date().getFullYear();
+  const nextYear = year + 1;
   const customTraditionDays = [
     { date: `${year}-03-14`, localName: 'Көрісу күні (Амал мерекесі)', type: 'Ұлттық дәстүр' },
     { date: `${year}-07-05`, localName: 'Ұлттық домбыра күні', type: 'Мәдени мереке' },
     { date: `${year}-08-10`, localName: 'Абай күні', type: 'Рухани күн' },
+    { date: `${nextYear}-03-14`, localName: 'Көрісу күні (Амал мерекесі)', type: 'Ұлттық дәстүр' },
+    { date: `${nextYear}-07-04`, localName: 'Ұлттық домбыра күні', type: 'Мәдени мереке' },
   ];
 
   let apiHolidays = [];
-  try {
-    const res = await fetch(`https://date.nager.at/api/v3/PublicHolidays/${year}/KZ`);
-    if (res.ok) {
-      const data = await res.json();
-      apiHolidays = (data || []).map((h) => ({
-        date: h.date,
-        localName: h.localName || h.name,
-        type: 'Мемлекеттік мереке',
-      }));
-    }
-  } catch {}
+  for (const y of [year, nextYear]) {
+    try {
+      const res = await fetch(`https://date.nager.at/api/v3/PublicHolidays/${y}/KZ`);
+      if (res.ok) {
+        const data = await res.json();
+        apiHolidays.push(
+          ...(data || []).map((h) => ({
+            date: h.date,
+            localName: h.localName || h.name,
+            type: 'Мемлекеттік мереке',
+          }))
+        );
+      }
+    } catch {}
+  }
 
   const merged = [...apiHolidays, ...customTraditionDays].sort((a, b) =>
     a.date.localeCompare(b.date)
