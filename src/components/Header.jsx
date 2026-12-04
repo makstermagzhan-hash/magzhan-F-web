@@ -5,7 +5,7 @@ import { fetchBackgroundMusic, fetchTodayDateKz } from '../api/extraApis.js';
 
 export default function Header({ screen, setScreen }) {
   const { favIds, dark, setDark } = useFavs();
-  const { isAdmin } = useAdminData() || {};
+  const { currentUser, isAdmin, logoutUser } = useAdminData() || {};
 
   const [tracks, setTracks] = useState([]);
   const [trackIdx, setTrackIdx] = useState(0);
@@ -73,7 +73,7 @@ export default function Header({ screen, setScreen }) {
     { id: 'favs', label: `Таңдаулылар (${favIds.length})` },
     { id: 'quiz', label: 'Зияткер' },
     { id: 'about', label: 'Жоба туралы' },
-    { id: 'admin', label: isAdmin ? 'Админ ✓' : 'Админ' },
+    ...(isAdmin ? [{ id: 'admin', label: 'Админ панелі' }] : []),
   ];
 
   const currentKuiName = tracks[trackIdx]?.title || 'Құрманғазы — Адай';
@@ -98,6 +98,7 @@ export default function Header({ screen, setScreen }) {
           </button>
         ))}
 
+        {/* Күй ойнатқыш */}
         <div
           style={{
             display: 'inline-flex',
@@ -111,7 +112,6 @@ export default function Header({ screen, setScreen }) {
         >
           <button
             onClick={toggleMusic}
-            title="Фондық күйді қосу немесе өшіру"
             style={{
               background: 'transparent',
               border: 'none',
@@ -125,7 +125,7 @@ export default function Header({ screen, setScreen }) {
           </button>
           <button
             onClick={nextTrack}
-            title="Келесі күйге ауыстыру"
+            title="Келесі күй"
             style={{
               background: 'transparent',
               border: 'none',
@@ -139,6 +139,29 @@ export default function Header({ screen, setScreen }) {
           </button>
         </div>
 
+        {/* Кіру / Профиль батырмасы */}
+        {currentUser ? (
+          <button
+            className="nav-item"
+            onClick={() => {
+              logoutUser();
+              setScreen('home');
+            }}
+            title="Шығу"
+            style={{ border: '1px solid rgba(217, 155, 38, 0.5)', color: '#d99b26' }}
+          >
+            {currentUser.name} (Шығу)
+          </button>
+        ) : (
+          <button
+            className={`nav-item ${screen === 'admin' ? 'active' : ''}`}
+            onClick={() => setScreen('admin')}
+            style={{ border: '1px solid rgba(217, 155, 38, 0.5)' }}
+          >
+            Кіру
+          </button>
+        )}
+
         <button
           className="theme-btn"
           onClick={() => setDark(!dark)}
@@ -149,7 +172,6 @@ export default function Header({ screen, setScreen }) {
 
         {todayDate && (
           <span
-            title="Бүгінгі күн (Нақты уақыт API)"
             style={{
               fontSize: '0.84rem',
               fontWeight: 700,

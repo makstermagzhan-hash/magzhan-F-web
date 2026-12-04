@@ -25,9 +25,15 @@ export function AdminDataProvider({ children }) {
     }
   });
 
-  const [isAdmin, setIsAdmin] = useState(() => {
-    return sessionStorage.getItem('qaz_admin_auth') === 'true';
+  const [currentUser, setCurrentUser] = useState(() => {
+    try {
+      return JSON.parse(sessionStorage.getItem('qaz_user')) || null;
+    } catch {
+      return null;
+    }
   });
+
+  const isAdmin = currentUser?.role === 'admin';
 
   useEffect(() => {
     localStorage.setItem('qaz_custom_traditions', JSON.stringify(traditions));
@@ -42,19 +48,24 @@ export function AdminDataProvider({ children }) {
     localStorage.setItem('qaz_custom_events', JSON.stringify(customEvents));
   }, [customEvents]);
 
-  const loginAdmin = (code) => {
-    const clean = (code || '').trim();
-    if (clean === 'admin2026') {
-      setIsAdmin(true);
-      sessionStorage.setItem('qaz_admin_auth', 'true');
-      return true;
-    }
-    return false;
+  // Логин және парольмен кіру (егер пароль admin2026 болса — бірден Админ болып кіреді)
+  const loginUser = (name, password) => {
+    const cleanName = (name || '').trim() || 'Қолданушы';
+    const cleanPass = (password || '').trim();
+    if (!cleanPass) return false;
+
+    const userObj = {
+      name: cleanName,
+      role: cleanPass === 'admin2026' ? 'admin' : 'user',
+    };
+    setCurrentUser(userObj);
+    sessionStorage.setItem('qaz_user', JSON.stringify(userObj));
+    return true;
   };
 
-  const logoutAdmin = () => {
-    setIsAdmin(false);
-    sessionStorage.removeItem('qaz_admin_auth');
+  const logoutUser = () => {
+    setCurrentUser(null);
+    sessionStorage.removeItem('qaz_user');
   };
 
   const addTradition = (newItem) => {
@@ -110,9 +121,10 @@ export function AdminDataProvider({ children }) {
         customEvents,
         addCustomEvent,
         deleteCustomEvent,
+        currentUser,
         isAdmin,
-        loginAdmin,
-        logoutAdmin,
+        loginUser,
+        logoutUser,
         addTradition,
         updateTradition,
         deleteTradition,

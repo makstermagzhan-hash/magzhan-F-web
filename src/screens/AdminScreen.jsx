@@ -11,32 +11,34 @@ export default function AdminScreen({ setScreen }) {
     customEvents,
     addCustomEvent,
     deleteCustomEvent,
+    currentUser,
     isAdmin,
-    loginAdmin,
-    logoutAdmin,
+    loginUser,
+    logoutUser,
     addTradition,
     updateTradition,
     deleteTradition,
     resetAllData,
   } = useAdminData();
 
-  const [codeInput, setCodeInput] = useState('');
+  const [nameInput, setNameInput] = useState('');
+  const [passInput, setPassInput] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
 
-  // Жаңа дәстүр қосу формасы
+  // Жаңа дәстүр қосу
   const [title, setTitle] = useState('');
   const [category, setCategory] = useState(CATEGORIES[1] || 'Бала тәрбиесі');
   const [shortDesc, setShortDesc] = useState('');
   const [fullDesc, setFullDesc] = useState('');
   const [meaning, setMeaning] = useState('');
-  const [image, setImage] = useState('/images/nauryz.svg');
+  const [image] = useState('/images/nauryz.svg');
 
-  // Өңдеу күйі
+  // Өңдеу
   const [editId, setEditId] = useState(null);
   const [editTitle, setEditTitle] = useState('');
   const [editShort, setEditShort] = useState('');
 
-  // Күнтізбеге жаңа мереке/шара қосу
+  // Күнтізбе
   const [evDate, setEvDate] = useState('2026-12-16');
   const [evName, setEvName] = useState('');
   const [evType, setEvType] = useState('Ұлттық мереке');
@@ -50,28 +52,35 @@ export default function AdminScreen({ setScreen }) {
 
   const handleLogin = (e) => {
     e.preventDefault();
-    if (loginAdmin(codeInput)) {
+    if (!nameInput.trim() || !passInput.trim()) {
+      setErrorMsg('Атыңызды және құпиясөзді енгізіңіз.');
+      return;
+    }
+    const ok = loginUser(nameInput, passInput);
+    if (ok) {
       setErrorMsg('');
-      setCodeInput('');
-    } else {
-      setErrorMsg('Қате код! Кіру кодын тексеріп қайта енгізіңіз.');
+      if (passInput.trim() !== 'admin2026') {
+        setScreen('home');
+      }
+      setNameInput('');
+      setPassInput('');
     }
   };
 
   const inputStyle = {
     width: '100%',
-    padding: '10px 14px',
+    padding: '11px 14px',
     borderRadius: '10px',
     border: '1px solid var(--border, rgba(148,163,184,0.3))',
     background: 'var(--bg, #0b131e)',
     color: 'var(--text, inherit)',
-    fontSize: '0.93rem',
+    fontSize: '0.94rem',
     marginBottom: '12px',
   };
 
   if (!isAdmin) {
     return (
-      <div style={{ maxWidth: '460px', margin: '60px auto', padding: '0 20px' }}>
+      <div style={{ maxWidth: '440px', margin: '60px auto', padding: '0 20px' }}>
         <div
           style={{
             background: 'var(--card, #131d2b)',
@@ -83,32 +92,27 @@ export default function AdminScreen({ setScreen }) {
             boxShadow: '0 14px 36px rgba(0,0,0,0.2)',
           }}
         >
-          <span
-            style={{
-              display: 'inline-block',
-              background: 'rgba(217, 155, 38, 0.18)',
-              color: '#d99b26',
-              padding: '4px 14px',
-              borderRadius: '999px',
-              fontSize: '0.8rem',
-              fontWeight: 700,
-              marginBottom: '12px',
-            }}
-          >
-            Қорғалған бөлім
-          </span>
-          <h2 style={{ marginBottom: '10px' }}>Админ панеліне кіру</h2>
-          <p style={{ color: 'var(--muted)', fontSize: '0.92rem', marginBottom: '20px' }}>
-            Дәстүрлер базасын басқару, жаңа материал қосу және күнтізбені жаңарту үшін арнайы кіру кодын енгізіңіз.
+          <h2 style={{ marginBottom: '10px' }}>Жүйеге кіру</h2>
+          <p style={{ color: 'var(--muted)', fontSize: '0.9rem', marginBottom: '20px' }}>
+            Есіміңізді және құпиясөзіңізді енгізіңіз
           </p>
 
           <form onSubmit={handleLogin}>
             <input
-              type="password"
-              placeholder="Кіру кодын енгізіңіз"
-              value={codeInput}
-              onChange={(e) => setCodeInput(e.target.value)}
+              type="text"
+              placeholder="Есіміңіз (логин)"
+              value={nameInput}
+              onChange={(e) => setNameInput(e.target.value)}
               style={inputStyle}
+              required
+            />
+            <input
+              type="password"
+              placeholder="Құпиясөз"
+              value={passInput}
+              onChange={(e) => setPassInput(e.target.value)}
+              style={inputStyle}
+              required
             />
             {errorMsg && (
               <p style={{ color: '#ef4444', fontSize: '0.85rem', marginBottom: '12px' }}>
@@ -158,7 +162,7 @@ export default function AdminScreen({ setScreen }) {
         <div>
           <h1 style={{ marginBottom: '4px' }}>Админ басқару панелі</h1>
           <p style={{ color: 'var(--muted)', margin: 0 }}>
-            Барлық дәстүрлер саны: <strong>{traditions.length}</strong> | Өзгерістер сайтта лезде сақталады
+            Қош келдіңіз, <strong>{currentUser?.name}</strong> | Барлық дәстүрлер: <strong>{traditions.length}</strong>
           </p>
         </div>
 
@@ -175,7 +179,13 @@ export default function AdminScreen({ setScreen }) {
           >
             Бастапқы қалпына келтіру
           </Btn>
-          <Btn variant="gold" onClick={logoutAdmin}>
+          <Btn
+            variant="gold"
+            onClick={() => {
+              logoutUser();
+              setScreen('home');
+            }}
+          >
             Шығу
           </Btn>
         </div>
@@ -197,7 +207,6 @@ export default function AdminScreen({ setScreen }) {
         </div>
       )}
 
-      {/* Жоғарғы 2 баған: Жаңа дәстүр қосу және Күнтізбе басқару */}
       <div
         style={{
           display: 'grid',
@@ -220,7 +229,7 @@ export default function AdminScreen({ setScreen }) {
           <form onSubmit={handleAddSubmit}>
             <input
               type="text"
-              placeholder="Дәстүр атауы (мысалы: Сүндет той)"
+              placeholder="Дәстүр атауы"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               style={inputStyle}
@@ -247,7 +256,7 @@ export default function AdminScreen({ setScreen }) {
             />
             <textarea
               rows={3}
-              placeholder="Толық сипаттамасы (шығу тарихы мен рәсімі)"
+              placeholder="Толық сипаттамасы"
               value={fullDesc}
               onChange={(e) => setFullDesc(e.target.value)}
               style={inputStyle}
@@ -274,7 +283,7 @@ export default function AdminScreen({ setScreen }) {
           }}
         >
           <h3 style={{ marginBottom: '14px', color: '#d99b26' }}>
-            Күнтізбеге ұлттық мереке / шара қосу
+            Күнтізбеге мереке / шара қосу
           </h3>
           <form onSubmit={handleAddEvent}>
             <input
@@ -294,7 +303,7 @@ export default function AdminScreen({ setScreen }) {
             />
             <input
               type="text"
-              placeholder="Түрі (мысалы: Ұлттық дәстүр, Мәдени шара)"
+              placeholder="Түрі"
               value={evType}
               onChange={(e) => setEvType(e.target.value)}
               style={inputStyle}
@@ -307,7 +316,7 @@ export default function AdminScreen({ setScreen }) {
           {customEvents.length > 0 && (
             <div style={{ marginTop: '18px' }}>
               <strong style={{ fontSize: '0.88rem', display: 'block', marginBottom: '8px' }}>
-                Админ қосқан мерекелер:
+                Қосылған мерекелер:
               </strong>
               {customEvents.map((ev) => (
                 <div
@@ -345,7 +354,6 @@ export default function AdminScreen({ setScreen }) {
         </div>
       </div>
 
-      {/* Барлық дәстүрлерді басқару кестесі */}
       <div
         style={{
           background: 'var(--card, #131d2b)',
@@ -355,7 +363,7 @@ export default function AdminScreen({ setScreen }) {
         }}
       >
         <h3 style={{ marginBottom: '14px', color: '#d99b26' }}>
-          Дәстүрлер тізімін басқару (Өңдеу / Күннің дәстүрі ету / Өшіру)
+          Дәстүрлер тізімін басқару
         </h3>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', maxHeight: '460px', overflowY: 'auto' }}>
