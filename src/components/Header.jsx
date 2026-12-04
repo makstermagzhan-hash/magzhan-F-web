@@ -82,34 +82,8 @@ export default function Header({ screen, setScreen }) {
     }
   }, [volume]);
 
-  const toggleMusic = () => {
-    if (!tracks.length) return;
-    if (!audioRef.current) {
-      audioRef.current = new Audio(tracks[trackIdx].url);
-      audioRef.current.loop = true;
-      audioRef.current.volume = volume;
-    }
-    if (playing) {
-      audioRef.current.pause();
-      setPlaying(false);
-    } else {
-      audioRef.current
-        .play()
-        .then(() => {
-          setAudioError('');
-          setPlaying(true);
-        })
-        .catch(() => {
-          if (tracks.length > 1) {
-            const next = (trackIdx + 1) % tracks.length;
-            setTrackIdx(next);
-            setPlaying(true);
-          } else {
-            setAudioError('Браузер дыбысты бұғаттады, қайта басыңыз');
-            setPlaying(false);
-          }
-        });
-    }
+    const toggleMusic = () => {
+    setPlaying((prev) => !prev);
   };
 
   const nextTrack = () => {
@@ -135,7 +109,12 @@ export default function Header({ screen, setScreen }) {
     ...(isAdmin ? [{ id: 'admin', label: 'Админ' }] : []),
   ];
 
-  const currentKuiName = tracks[trackIdx]?.title || 'Құрманғазы — Адай';
+  const currentTrack = tracks[trackIdx] || {
+    title: 'Адай күйі',
+    url: 'https://www.youtube.com/watch?v=CoafhMRxORw',
+    embedUrl: 'https://www.youtube.com/embed/CoafhMRxORw?autoplay=1',
+  };
+  const currentKuiName = currentTrack.title;
 
   return (
     <>
@@ -286,7 +265,57 @@ export default function Header({ screen, setScreen }) {
             </button>
           )}
         </div>
-      </header>
+              {playing && currentTrack?.embedUrl && (
+          <div
+            className="zp-yt-audio-box"
+            style={{
+              position: 'fixed',
+              bottom: '74px',
+              right: '20px',
+              zIndex: 250,
+              background: 'var(--surface)',
+              border: '1.5px solid var(--gold)',
+              borderRadius: '18px 4px 18px 4px',
+              padding: '10px 12px',
+              boxShadow: '0 14px 36px rgba(0, 0, 0, 0.55)',
+              width: '290px',
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px', gap: '8px' }}>
+              <span style={{ fontSize: '12.5px', fontWeight: 700, color: 'var(--gold-bright)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                ♪ {currentKuiName}
+              </span>
+              <div style={{ display: 'flex', gap: '6px' }}>
+                <button
+                  type="button"
+                  onClick={nextTrack}
+                  title="Келесі күй"
+                  style={{ background: 'var(--surface-2)', color: 'var(--gold-bright)', border: '1px solid var(--border)', borderRadius: '8px', padding: '2px 8px', cursor: 'pointer', fontSize: '12px' }}
+                >
+                  ⏭
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPlaying(false)}
+                  title="Жабу"
+                  style={{ background: 'var(--surface-2)', color: 'var(--text)', border: '1px solid var(--border)', borderRadius: '8px', padding: '2px 8px', cursor: 'pointer', fontSize: '12px' }}
+                >
+                  ✕
+                </button>
+              </div>
+            </div>
+            <iframe
+              width="100%"
+              height="155"
+              src={currentTrack.embedUrl}
+              title={currentKuiName}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+              style={{ border: 0, borderRadius: '12px' }}
+            />
+          </div>
+        )}
+</header>
 
       <nav className="zp-mob-nav" aria-label="Мобильді мәзір">
         <button className={screen === 'home' ? 'is-on' : ''} onClick={() => setScreen('home')}>
@@ -308,4 +337,5 @@ export default function Header({ screen, setScreen }) {
     </>
   );
 }
+
 

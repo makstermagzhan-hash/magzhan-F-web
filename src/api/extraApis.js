@@ -1,65 +1,28 @@
 ﻿const FALLBACK_TRACKS = [
   {
-    title: 'Құрманғазы — Адай',
-    url: 'https://upload.wikimedia.org/wikipedia/commons/4/4e/Kurmangazy_-_Adai.ogg',
+    title: 'Адай күйі',
+    url: 'https://www.youtube.com/watch?v=CoafhMRxORw',
+    embedUrl: 'https://www.youtube.com/embed/CoafhMRxORw?autoplay=1',
   },
   {
-    title: 'Құрманғазы — Сарыарқа',
-    url: 'https://upload.wikimedia.org/wikipedia/commons/a/a3/Kurmangazy_-_Saryarka.ogg',
-  },
-];
-
-const KAZAKH_KUI_NAMES = [
-  'Құрманғазы — Адай',
-  'Құрманғазы — Сарыарқа',
-  'Құрманғазы — Балбырауын',
-  'Дәулеткерей — Көроғлы',
-  'Тәттімбет — Саржайлау',
-  'Дина Нұрпейісова — Әсем қоңыр',
-];
-
-const REAL_AUDIO_TRACKS = [
-  {
-    title: 'Құрманғазы — Адай',
-    url: 'https://upload.wikimedia.org/wikipedia/commons/4/4e/Kurmangazy_-_Adai.ogg',
+    title: 'Секен Тұрысбеков — Көңіл толқыны',
+    url: 'https://www.youtube.com/watch?v=gG-geeJxGgM',
+    embedUrl: 'https://www.youtube.com/embed/gG-geeJxGgM?autoplay=1',
   },
   {
-    title: 'Құрманғазы — Сарыарқа',
-    url: 'https://upload.wikimedia.org/wikipedia/commons/a/a3/Kurmangazy_-_Saryarka.ogg',
+    title: 'Құрманғазы — Балбырауын',
+    url: 'https://www.youtube.com/watch?v=m-680rNFGn8',
+    embedUrl: 'https://www.youtube.com/embed/m-680rNFGn8?autoplay=1',
   },
   {
-    title: 'Ұлттық аспаптар — Акустикалық үзінді',
-    url: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/4/4e/Kurmangazy_-_Adai.ogg/Kurmangazy_-_Adai.ogg.mp3',
+    title: 'Дәуренбек Даумов — Көңіл толқыны',
+    url: 'https://www.youtube.com/watch?v=VFBHmTEqLEM',
+    embedUrl: 'https://www.youtube.com/embed/VFBHmTEqLEM?autoplay=1',
   },
 ];
 
 export async function fetchBackgroundMusic() {
-  try {
-    const url =
-      'https://commons.wikimedia.org/w/api.php?action=query&list=search&srsearch=dombra+kui+filetype:audio&srnamespace=6&format=json&origin=*';
-    const res = await fetch(url);
-    if (!res.ok) return REAL_AUDIO_TRACKS;
-    const data = await res.json();
-    const titles = (data?.query?.search || []).slice(0, 3).map((i) => i.title);
-    if (!titles.length) return REAL_AUDIO_TRACKS;
-
-    const infoUrl = `https://commons.wikimedia.org/w/api.php?action=query&titles=${encodeURIComponent(
-      titles.join('|')
-    )}&prop=imageinfo&iiprop=url&format=json&origin=*`;
-    const infoRes = await fetch(infoUrl);
-    const infoData = await infoRes.json();
-    const pages = Object.values(infoData?.query?.pages || {});
-    const dynamicTracks = pages
-      .map((p, idx) => ({
-        title: REAL_AUDIO_TRACKS[idx % REAL_AUDIO_TRACKS.length].title,
-        url: p.imageinfo?.[0]?.url,
-      }))
-      .filter((t) => t.url);
-
-    return dynamicTracks.length ? [...REAL_AUDIO_TRACKS, ...dynamicTracks] : REAL_AUDIO_TRACKS;
-  } catch {
-    return REAL_AUDIO_TRACKS;
-  }
+  return FALLBACK_TRACKS;
 }
 
 export async function fetchTodayDateKz() {
@@ -181,4 +144,5 @@ export async function fetchKazakhstanCalendar() {
   const upcoming = expanded.filter((item) => item.date >= todayIso);
   return upcoming.slice(0, 15);
 }
+
 
