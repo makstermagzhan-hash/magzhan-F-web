@@ -10,6 +10,7 @@ export default function Header({ screen, setScreen }) {
   const [tracks, setTracks] = useState([]);
   const [trackIdx, setTrackIdx] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const [volume, setVolume] = useState(0.5);
   const [todayDate, setTodayDate] = useState('');
   const audioRef = useRef(null);
 
@@ -38,43 +39,45 @@ export default function Header({ screen, setScreen }) {
     };
   }, []);
 
-    const [volume, setVolume] = useState(0.5);
-  const [audioError, setAudioError] = useState('');
+  const currentTrack = tracks[trackIdx] || {
+    title: 'Құрманғазы — Адай',
+    url: '/audio/adai.mp3',
+    backupUrl: 'https://upload.wikimedia.org/wikipedia/commons/4/4e/Kurmangazy_-_Adai.ogg',
+  };
+  const currentKuiName = currentTrack.title;
 
   useEffect(() => {
-    if (!tracks.length) return;
     if (!audioRef.current) {
       audioRef.current = new Audio();
       audioRef.current.loop = true;
     }
-    audioRef.current.volume = volume;
-    audioRef.current.src = tracks[trackIdx]?.url || tracks[0].url;
-    audioRef.current.load();
+    const audioEl = audioRef.current;
+    audioEl.volume = volume;
 
-    const handleEndedOrError = () => {
-      if (tracks.length > 1) {
-        setAudioError('');
-        setTrackIdx((prev) => (prev + 1) % tracks.length);
-      } else {
-        setAudioError('Аудио сілтемесі уақытша қолжетімсіз');
-        setPlaying(false);
+    let triedBackup = false;
+    const onError = () => {
+      if (!triedBackup && currentTrack.backupUrl) {
+        triedBackup = true;
+        audioEl.src = currentTrack.backupUrl;
+        audioEl.load();
+        if (playing) {
+          audioEl.play().catch(() => {});
+        }
       }
     };
 
-    const audioEl = audioRef.current;
-    audioEl.addEventListener('error', handleEndedOrError);
+    audioEl.addEventListener('error', onError);
+    audioEl.src = currentTrack.url;
+    audioEl.load();
 
     if (playing) {
-      audioEl
-        .play()
-        .then(() => setAudioError(''))
-        .catch(() => handleEndedOrError());
+      audioEl.play().catch(() => {});
     }
 
     return () => {
-      audioEl.removeEventListener('error', handleEndedOrError);
+      audioEl.removeEventListener('error', onError);
     };
-  }, [tracks, trackIdx]);
+  }, [trackIdx, currentTrack.url, currentTrack.backupUrl]);
 
   useEffect(() => {
     if (audioRef.current) {
@@ -82,21 +85,31 @@ export default function Header({ screen, setScreen }) {
     }
   }, [volume]);
 
-    const toggleMusic = () => {
-    setPlaying((prev) => !prev);
+  const toggleMusic = () => {
+    if (!audioRef.current) {
+      audioRef.current = new Audio(currentTrack.url);
+      audioRef.current.loop = true;
+      audioRef.current.volume = volume;
+    }
+    if (playing) {
+      audioRef.current.pause();
+      setPlaying(false);
+    } else {
+      audioRef.current
+        .play()
+        .then(() => setPlaying(true))
+        .catch(() => {
+          if (currentTrack.backupUrl) {
+            audioRef.current.src = currentTrack.backupUrl;
+            audioRef.current.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
+          }
+        });
+    }
   };
 
   const nextTrack = () => {
     if (!tracks.length) return;
-    const next = (trackIdx + 1) % tracks.length;
-    setTrackIdx(next);
-    if (audioRef.current) {
-      audioRef.current.pause();
-      audioRef.current = new Audio(tracks[next].url);
-      audioRef.current.loop = true;
-      audioRef.current.volume = 0.35;
-      if (playing) audioRef.current.play().catch(() => {});
-    }
+    setTrackIdx((prev) => (prev + 1) % tracks.length);
   };
 
   const navItems = [
@@ -109,17 +122,9 @@ export default function Header({ screen, setScreen }) {
     ...(isAdmin ? [{ id: 'admin', label: 'Админ' }] : []),
   ];
 
-  const currentTrack = tracks[trackIdx] || {
-    title: 'Адай күйі',
-    url: 'https://www.youtube.com/watch?v=CoafhMRxORw',
-    embedUrl: 'https://www.youtube.com/embed/CoafhMRxORw?autoplay=1',
-  };
-  const currentKuiName = currentTrack.title;
-
   return (
     <>
       <aside className="zp-sidebar" aria-label="Негізгі панель">
-        {/* Жоғарғы үлкейтілген Шаңырақ логотипі */}
         <div className="zp-sidebar__logo" onClick={() => setScreen('home')} title="Қазақстан дәстүрлері">
           <svg width="32" height="32" viewBox="0 0 36 36" fill="none" stroke="#ffd166" strokeWidth="2.4">
             <circle cx="18" cy="18" r="13.5" />
@@ -129,7 +134,6 @@ export default function Header({ screen, setScreen }) {
         </div>
 
         <div className="zp-sidebar__icons">
-          {/* Басты бет */}
           <button
             type="button"
             className={`zp-side-btn ${screen === 'home' ? 'is-on' : ''}`}
@@ -142,7 +146,6 @@ export default function Header({ screen, setScreen }) {
             </svg>
           </button>
 
-          {/* Дәстүрлер */}
           <button
             type="button"
             className={`zp-side-btn ${screen === 'traditions' ? 'is-on' : ''}`}
@@ -156,7 +159,6 @@ export default function Header({ screen, setScreen }) {
             </svg>
           </button>
 
-          {/* Білім ұяшығы */}
           <button
             type="button"
             className={`zp-side-btn ${screen === 'cards' ? 'is-on' : ''}`}
@@ -170,7 +172,6 @@ export default function Header({ screen, setScreen }) {
             </svg>
           </button>
 
-          {/* Зияткер */}
           <button
             type="button"
             className={`zp-side-btn ${screen === 'quiz' ? 'is-on' : ''}`}
@@ -183,7 +184,6 @@ export default function Header({ screen, setScreen }) {
             </svg>
           </button>
 
-          {/* Жоба туралы */}
           <button
             type="button"
             className={`zp-side-btn ${screen === 'about' ? 'is-on' : ''}`}
@@ -199,7 +199,6 @@ export default function Header({ screen, setScreen }) {
           </button>
         </div>
 
-        {/* Төменгі режим ауыстырғыш */}
         <button
           type="button"
           className="zp-side-btn"
@@ -236,11 +235,21 @@ export default function Header({ screen, setScreen }) {
         <div className="zp-topbar__right">
           <div className="zp-chip zp-chip--accent">
             <span onClick={toggleMusic} style={{ cursor: 'pointer' }}>
-              {playing ? `♪ ${currentKuiName}` : '♪ Күй: Өшірулі'}
+              {playing ? `⏸ ${currentKuiName}` : '▶ Күйді қосу'}
             </span>
             <span onClick={nextTrack} title="Келесі күй" style={{ cursor: 'pointer' }}>
               ⏭
             </span>
+            <input
+              type="range"
+              min="0"
+              max="1"
+              step="0.05"
+              value={volume}
+              onChange={(e) => setVolume(parseFloat(e.target.value))}
+              title="Дыбыс деңгейі"
+              style={{ width: '54px', accentColor: '#ffd166', cursor: 'pointer' }}
+            />
           </div>
 
           {todayDate && (
@@ -265,57 +274,7 @@ export default function Header({ screen, setScreen }) {
             </button>
           )}
         </div>
-              {playing && currentTrack?.embedUrl && (
-          <div
-            className="zp-yt-audio-box"
-            style={{
-              position: 'fixed',
-              bottom: '74px',
-              right: '20px',
-              zIndex: 250,
-              background: 'var(--surface)',
-              border: '1.5px solid var(--gold)',
-              borderRadius: '18px 4px 18px 4px',
-              padding: '10px 12px',
-              boxShadow: '0 14px 36px rgba(0, 0, 0, 0.55)',
-              width: '290px',
-            }}
-          >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px', gap: '8px' }}>
-              <span style={{ fontSize: '12.5px', fontWeight: 700, color: 'var(--gold-bright)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                ♪ {currentKuiName}
-              </span>
-              <div style={{ display: 'flex', gap: '6px' }}>
-                <button
-                  type="button"
-                  onClick={nextTrack}
-                  title="Келесі күй"
-                  style={{ background: 'var(--surface-2)', color: 'var(--gold-bright)', border: '1px solid var(--border)', borderRadius: '8px', padding: '2px 8px', cursor: 'pointer', fontSize: '12px' }}
-                >
-                  ⏭
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setPlaying(false)}
-                  title="Жабу"
-                  style={{ background: 'var(--surface-2)', color: 'var(--text)', border: '1px solid var(--border)', borderRadius: '8px', padding: '2px 8px', cursor: 'pointer', fontSize: '12px' }}
-                >
-                  ✕
-                </button>
-              </div>
-            </div>
-            <iframe
-              width="100%"
-              height="155"
-              src={currentTrack.embedUrl}
-              title={currentKuiName}
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-              style={{ border: 0, borderRadius: '12px' }}
-            />
-          </div>
-        )}
-</header>
+      </header>
 
       <nav className="zp-mob-nav" aria-label="Мобильді мәзір">
         <button className={screen === 'home' ? 'is-on' : ''} onClick={() => setScreen('home')}>
@@ -337,5 +296,3 @@ export default function Header({ screen, setScreen }) {
     </>
   );
 }
-
-

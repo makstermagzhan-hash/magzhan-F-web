@@ -1,23 +1,27 @@
 ﻿const FALLBACK_TRACKS = [
   {
-    title: 'Адай күйі',
-    url: 'https://www.youtube.com/watch?v=CoafhMRxORw',
-    embedUrl: 'https://www.youtube.com/embed/CoafhMRxORw?autoplay=1',
+    title: 'Құрманғазы — Адай',
+    url: '/audio/adai.mp3',
+    backupUrl: 'https://upload.wikimedia.org/wikipedia/commons/4/4e/Kurmangazy_-_Adai.ogg',
+    ytUrl: 'https://www.youtube.com/watch?v=CoafhMRxORw',
   },
   {
     title: 'Секен Тұрысбеков — Көңіл толқыны',
-    url: 'https://www.youtube.com/watch?v=gG-geeJxGgM',
-    embedUrl: 'https://www.youtube.com/embed/gG-geeJxGgM?autoplay=1',
+    url: '/audio/konil_tolkyny.mp3',
+    backupUrl: 'https://upload.wikimedia.org/wikipedia/commons/a/a3/Kurmangazy_-_Saryarka.ogg',
+    ytUrl: 'https://www.youtube.com/watch?v=gG-geeJxGgM',
   },
   {
     title: 'Құрманғазы — Балбырауын',
-    url: 'https://www.youtube.com/watch?v=m-680rNFGn8',
-    embedUrl: 'https://www.youtube.com/embed/m-680rNFGn8?autoplay=1',
+    url: '/audio/balbyrauyn.mp3',
+    backupUrl: 'https://upload.wikimedia.org/wikipedia/commons/4/4e/Kurmangazy_-_Adai.ogg',
+    ytUrl: 'https://www.youtube.com/watch?v=m-680rNFGn8',
   },
   {
     title: 'Дәуренбек Даумов — Көңіл толқыны',
-    url: 'https://www.youtube.com/watch?v=VFBHmTEqLEM',
-    embedUrl: 'https://www.youtube.com/embed/VFBHmTEqLEM?autoplay=1',
+    url: '/audio/konil_tolkyny_dauren.mp3',
+    backupUrl: 'https://upload.wikimedia.org/wikipedia/commons/a/a3/Kurmangazy_-_Saryarka.ogg',
+    ytUrl: 'https://www.youtube.com/watch?v=VFBHmTEqLEM',
   },
 ];
 
@@ -144,5 +148,3 @@ export async function fetchKazakhstanCalendar() {
   const upcoming = expanded.filter((item) => item.date >= todayIso);
   return upcoming.slice(0, 15);
 }
-
-
