@@ -1,6 +1,7 @@
 ﻿import React, { useState, useEffect } from 'react';
 import { useFavs } from '../store/FavsContext.jsx';
 import { fetchTraditionPhoto } from '../api/wikiApi.js';
+import { fetchTraditionOriginsAndBooks } from '../api/extraApis.js';
 import Btn from '../components/Btn.jsx';
 
 export default function DetailsScreen(props) {
@@ -11,6 +12,7 @@ export default function DetailsScreen(props) {
   const markRead = favs.markRead || favs.toggleRead || favs.addRead;
 
   const [wiki, setWiki] = useState(null);
+  const [origins, setOrigins] = useState({ books: [], legends: [] });
   const [loading, setLoading] = useState(true);
   const [photo, setPhoto] = useState(item?.image || '');
 
@@ -24,11 +26,16 @@ export default function DetailsScreen(props) {
     setPhoto(item.image);
     setLoading(true);
     setWiki(null);
+    setOrigins({ books: [], legends: [] });
 
     let active = true;
 
     fetchTraditionPhoto(item.title, item.image, item.id).then((url) => {
       if (active && url) setPhoto(url);
+    });
+
+    fetchTraditionOriginsAndBooks(item.title).then((res) => {
+      if (active && res) setOrigins(res);
     });
 
     const query = encodeURIComponent(item.title);
@@ -85,7 +92,6 @@ export default function DetailsScreen(props) {
             alignItems: 'center',
           }}
         >
-          {/* Сол жақтағы сурет блогы */}
           <div
             style={{
               background: isFallbackImg
@@ -123,7 +129,6 @@ export default function DetailsScreen(props) {
             />
           </div>
 
-          {/* Оң жақтағы ақпарат бөлімі */}
           <div>
             <span
               style={{
@@ -183,7 +188,7 @@ export default function DetailsScreen(props) {
                 borderLeft: '4px solid #0ea5e9',
                 borderRadius: '10px',
                 padding: '15px 18px',
-                marginBottom: '20px',
+                marginBottom: '16px',
                 fontSize: '0.92rem',
               }}
             >
@@ -226,7 +231,62 @@ export default function DetailsScreen(props) {
               )}
             </div>
 
-            {/* Тек Тұсаукесерге ғана арналған видео */}
+            {(origins.legends.length > 0 || origins.books.length > 0) && (
+              <div
+                style={{
+                  background: 'rgba(16, 185, 129, 0.1)',
+                  borderLeft: '4px solid #10b981',
+                  borderRadius: '10px',
+                  padding: '15px 18px',
+                  marginBottom: '18px',
+                  fontSize: '0.9rem',
+                }}
+              >
+                <strong style={{ display: 'block', marginBottom: '8px', fontSize: '0.95rem' }}>
+                  Шығу тарихы, аңыздар және кітаптар (API):
+                </strong>
+
+                {origins.legends.map((leg, i) => (
+                  <div key={i} style={{ marginBottom: '8px' }}>
+                    <a
+                      href={leg.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      style={{ color: '#10b981', fontWeight: 700, textDecoration: 'none' }}
+                    >
+                      • {leg.title} ↗
+                    </a>
+                    <p style={{ margin: '2px 0 0', opacity: 0.85, fontSize: '0.85rem' }}>
+                      {leg.snippet}...
+                    </p>
+                  </div>
+                ))}
+
+                {origins.books.length > 0 && (
+                  <div style={{ marginTop: '10px', paddingTop: '8px', borderTop: '1px solid rgba(148,163,184,0.2)' }}>
+                    <span style={{ fontWeight: 700, fontSize: '0.85rem' }}>
+                      Ұсынылатын кітаптар (Open Library API):
+                    </span>
+                    {origins.books.map((bk, idx) => (
+                      <div key={idx} style={{ marginTop: '4px', fontSize: '0.85rem' }}>
+                        <a
+                          href={bk.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          style={{ color: '#d99b26', textDecoration: 'none', fontWeight: 600 }}
+                        >
+                          {bk.title}
+                        </a>{' '}
+                        <span style={{ opacity: 0.75 }}>
+                          ({bk.author}{bk.year ? `, ${bk.year}` : ''})
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
             {item.id === 'tusau' && (
               <div
                 style={{

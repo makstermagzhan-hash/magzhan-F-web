@@ -1,8 +1,57 @@
-import React from 'react';
+﻿import React, { useState, useEffect, useRef } from 'react';
 import { useFavs } from '../store/FavsContext.jsx';
+import { fetchBackgroundMusic } from '../api/extraApis.js';
 
 export default function Header({ screen, setScreen }) {
   const { favIds, dark, setDark } = useFavs();
+
+  const [tracks, setTracks] = useState([]);
+  const [trackIdx, setTrackIdx] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const audioRef = useRef(null);
+
+  useEffect(() => {
+    fetchBackgroundMusic().then((list) => {
+      if (list && list.length) setTracks(list);
+    });
+    return () => {
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current = null;
+      }
+    };
+  }, []);
+
+  const toggleMusic = () => {
+    if (!tracks.length) return;
+    if (!audioRef.current) {
+      audioRef.current = new Audio(tracks[trackIdx].url);
+      audioRef.current.loop = true;
+      audioRef.current.volume = 0.35;
+    }
+    if (playing) {
+      audioRef.current.pause();
+      setPlaying(false);
+    } else {
+      audioRef.current
+        .play()
+        .then(() => setPlaying(true))
+        .catch(() => setPlaying(false));
+    }
+  };
+
+  const nextTrack = () => {
+    if (!tracks.length) return;
+    const next = (trackIdx + 1) % tracks.length;
+    setTrackIdx(next);
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current = new Audio(tracks[next].url);
+      audioRef.current.loop = true;
+      audioRef.current.volume = 0.35;
+      if (playing) audioRef.current.play().catch(() => {});
+    }
+  };
 
   const navItems = [
     { id: 'home', label: 'Басты бет' },
@@ -32,6 +81,48 @@ export default function Header({ screen, setScreen }) {
             {item.label}
           </button>
         ))}
+
+        <div
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '4px',
+            background: 'rgba(217, 155, 38, 0.14)',
+            border: '1px solid rgba(217, 155, 38, 0.4)',
+            borderRadius: '999px',
+            padding: '4px 10px',
+          }}
+        >
+          <button
+            onClick={toggleMusic}
+            title={tracks[trackIdx]?.title || 'Фондық күй'}
+            style={{
+              background: 'transparent',
+              border: 'none',
+              color: '#d99b26',
+              fontWeight: 700,
+              fontSize: '0.82rem',
+              cursor: 'pointer',
+            }}
+          >
+            {playing ? 'Күй: Қосулы' : 'Күй: Өшірулі'}
+          </button>
+          <button
+            onClick={nextTrack}
+            title="Келесі күй"
+            style={{
+              background: 'transparent',
+              border: 'none',
+              color: 'inherit',
+              fontSize: '0.8rem',
+              cursor: 'pointer',
+              opacity: 0.85,
+            }}
+          >
+            ⏭
+          </button>
+        </div>
+
         <button
           className="theme-btn"
           onClick={() => setDark(!dark)}

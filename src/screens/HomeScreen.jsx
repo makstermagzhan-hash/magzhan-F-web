@@ -2,6 +2,7 @@
 import { TRADITIONS, CATEGORIES } from '../data/traditions.js';
 import { useFavs } from '../store/FavsContext.jsx';
 import { fetchTraditionPhoto } from '../api/wikiApi.js';
+import { fetchCulturalNews, fetchKazakhstanCalendar } from '../api/extraApis.js';
 import TraditionCard from '../components/TraditionCard.jsx';
 import Btn from '../components/Btn.jsx';
 
@@ -17,6 +18,9 @@ export default function HomeScreen({ setScreen, openDetails }) {
   const dailyTradition = TRADITIONS[dayIndex];
   const [dailyPhoto, setDailyPhoto] = useState(dailyTradition.image);
 
+  const [news, setNews] = useState([]);
+  const [holidays, setHolidays] = useState([]);
+
   useEffect(() => {
     let active = true;
     setDailyPhoto(dailyTradition.image);
@@ -27,6 +31,15 @@ export default function HomeScreen({ setScreen, openDetails }) {
     ).then((url) => {
       if (active && url) setDailyPhoto(url);
     });
+
+    fetchCulturalNews().then((items) => {
+      if (active) setNews(items);
+    });
+
+    fetchKazakhstanCalendar().then((days) => {
+      if (active) setHolidays(days);
+    });
+
     return () => {
       active = false;
     };
@@ -115,6 +128,109 @@ export default function HomeScreen({ setScreen, openDetails }) {
             <Btn variant="gold" onClick={() => openDetails(dailyTradition)}>
               Толығырақ оқу
             </Btn>
+          </div>
+        </div>
+
+        {/* Мәдени лента және Ұлттық күнтізбе API блоктары */}
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+            gap: '20px',
+            marginBottom: '32px',
+          }}
+        >
+          {/* Мәдениет және тарих лентасы */}
+          <div
+            style={{
+              background: 'var(--card, #131d2b)',
+              border: '1px solid var(--border, rgba(148,163,184,0.18))',
+              borderRadius: '16px',
+              padding: '20px',
+            }}
+          >
+            <h3 style={{ marginBottom: '14px', color: '#d99b26' }}>
+              Мәдениет және тарих лентасы (API)
+            </h3>
+            {news.length === 0 ? (
+              <p style={{ color: 'var(--muted)', fontSize: '0.9rem' }}>Жүктелуде...</p>
+            ) : (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                {news.map((n) => (
+                  <a
+                    key={n.id}
+                    href={n.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    style={{
+                      textDecoration: 'none',
+                      color: 'inherit',
+                      padding: '10px 12px',
+                      borderRadius: '10px',
+                      background: 'rgba(148, 163, 184, 0.08)',
+                      display: 'block',
+                    }}
+                  >
+                    <div style={{ fontWeight: 700, fontSize: '0.95rem', marginBottom: '4px' }}>
+                      {n.title} ↗
+                    </div>
+                    <p style={{ margin: 0, fontSize: '0.84rem', color: 'var(--muted)' }}>
+                      {n.summary}
+                    </p>
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Ұлттық мерекелер күнтізбесі */}
+          <div
+            style={{
+              background: 'var(--card, #131d2b)',
+              border: '1px solid var(--border, rgba(148,163,184,0.18))',
+              borderRadius: '16px',
+              padding: '20px',
+            }}
+          >
+            <h3 style={{ marginBottom: '14px', color: '#d99b26' }}>
+              Ұлттық мерекелер күнтізбесі (API)
+            </h3>
+            {holidays.length === 0 ? (
+              <p style={{ color: 'var(--muted)', fontSize: '0.9rem' }}>Жүктелуде...</p>
+            ) : (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                {holidays.map((h, i) => (
+                  <div
+                    key={i}
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      gap: '10px',
+                      padding: '10px 12px',
+                      borderRadius: '10px',
+                      background: 'rgba(217, 155, 38, 0.1)',
+                      borderLeft: '3px solid #d99b26',
+                    }}
+                  >
+                    <div>
+                      <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>{h.localName}</div>
+                      <span style={{ fontSize: '0.78rem', color: 'var(--muted)' }}>{h.type}</span>
+                    </div>
+                    <span
+                      style={{
+                        fontWeight: 700,
+                        fontSize: '0.84rem',
+                        color: '#d99b26',
+                        whiteSpace: 'nowrap',
+                      }}
+                    >
+                      {h.date}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
 
