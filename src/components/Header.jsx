@@ -1,6 +1,6 @@
 ﻿import React, { useState, useEffect, useRef } from 'react';
 import { useFavs } from '../store/FavsContext.jsx';
-import { fetchBackgroundMusic } from '../api/extraApis.js';
+import { fetchBackgroundMusic, fetchTodayDateKz } from '../api/extraApis.js';
 
 export default function Header({ screen, setScreen }) {
   const { favIds, dark, setDark } = useFavs();
@@ -8,13 +8,24 @@ export default function Header({ screen, setScreen }) {
   const [tracks, setTracks] = useState([]);
   const [trackIdx, setTrackIdx] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const [todayDate, setTodayDate] = useState('');
   const audioRef = useRef(null);
 
   useEffect(() => {
     fetchBackgroundMusic().then((list) => {
       if (list && list.length) setTracks(list);
     });
+
+    const updateDate = () => {
+      fetchTodayDateKz().then((d) => {
+        if (d) setTodayDate(d);
+      });
+    };
+    updateDate();
+    const timer = setInterval(updateDate, 60000);
+
     return () => {
+      clearInterval(timer);
       if (audioRef.current) {
         audioRef.current.pause();
         audioRef.current = null;
@@ -62,6 +73,8 @@ export default function Header({ screen, setScreen }) {
     { id: 'about', label: 'Жоба туралы' },
   ];
 
+  const currentKuiName = tracks[trackIdx]?.title || 'Құрманғазы — Адай';
+
   return (
     <header className="navbar">
       <div className="brand" onClick={() => setScreen('home')}>
@@ -82,20 +95,21 @@ export default function Header({ screen, setScreen }) {
           </button>
         ))}
 
+        {/* Қазақша күй батырмасы */}
         <div
           style={{
             display: 'inline-flex',
             alignItems: 'center',
-            gap: '4px',
+            gap: '6px',
             background: 'rgba(217, 155, 38, 0.14)',
-            border: '1px solid rgba(217, 155, 38, 0.4)',
+            border: '1px solid rgba(217, 155, 38, 0.45)',
             borderRadius: '999px',
-            padding: '4px 10px',
+            padding: '4px 12px',
           }}
         >
           <button
             onClick={toggleMusic}
-            title={tracks[trackIdx]?.title || 'Фондық күй'}
+            title="Фондық күйді қосу немесе өшіру"
             style={{
               background: 'transparent',
               border: 'none',
@@ -105,11 +119,11 @@ export default function Header({ screen, setScreen }) {
               cursor: 'pointer',
             }}
           >
-            {playing ? 'Күй: Қосулы' : 'Күй: Өшірулі'}
+            {playing ? `Күй: ${currentKuiName}` : 'Күй: Өшірулі'}
           </button>
           <button
             onClick={nextTrack}
-            title="Келесі күй"
+            title="Келесі күйге ауыстыру"
             style={{
               background: 'transparent',
               border: 'none',
@@ -123,6 +137,7 @@ export default function Header({ screen, setScreen }) {
           </button>
         </div>
 
+        {/* Жарық / Түнгі режим */}
         <button
           className="theme-btn"
           onClick={() => setDark(!dark)}
@@ -130,6 +145,24 @@ export default function Header({ screen, setScreen }) {
         >
           {dark ? '☀' : '◐'}
         </button>
+
+        {/* Шеткі оң жағында API арқылы бүгінгі күн */}
+        {todayDate && (
+          <span
+            title="Бүгінгі күн (Нақты уақыт API)"
+            style={{
+              fontSize: '0.84rem',
+              fontWeight: 700,
+              color: '#d99b26',
+              border: '1px solid rgba(217, 155, 38, 0.4)',
+              borderRadius: '999px',
+              padding: '4px 12px',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            {todayDate}
+          </span>
+        )}
       </nav>
     </header>
   );

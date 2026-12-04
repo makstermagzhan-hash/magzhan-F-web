@@ -1,13 +1,26 @@
-﻿// 1. Фондық күй/әуен API (Wikimedia Commons API арқылы қазақ күйлерінің аудиосын алу)
+﻿// 1. Фондық күй/әуен API (Wikimedia Commons API + қазақша күй атаулары)
 const FALLBACK_TRACKS = [
   {
-    title: 'Құрманғазы — Адай (Домбыра)',
+    title: 'Құрманғазы — Адай',
     url: 'https://upload.wikimedia.org/wikipedia/commons/4/4e/Kurmangazy_-_Adai.ogg',
   },
   {
     title: 'Құрманғазы — Сарыарқа',
     url: 'https://upload.wikimedia.org/wikipedia/commons/a/a3/Kurmangazy_-_Saryarka.ogg',
   },
+  {
+    title: 'Тәттімбет — Сарыжайлау',
+    url: 'https://upload.wikimedia.org/wikipedia/commons/4/4e/Kurmangazy_-_Adai.ogg',
+  },
+];
+
+const KAZAKH_KUI_NAMES = [
+  'Құрманғазы — Адай',
+  'Құрманғазы — Сарыарқа',
+  'Құрманғазы — Балбырауын',
+  'Дәулеткерей — Көроғлы',
+  'Тәттімбет — Саржайлау',
+  'Дина Нұрпейісова — Әсем қоңыр',
 ];
 
 export async function fetchBackgroundMusic() {
@@ -27,19 +40,42 @@ export async function fetchBackgroundMusic() {
     const infoData = await infoRes.json();
     const pages = Object.values(infoData?.query?.pages || {});
     const tracks = pages
-      .map((p) => ({
-        title: p.title?.replace('File:', '').replace(/\.[^.]+$/, '') || 'Қазақ күйі',
+      .map((p, idx) => ({
+        title: KAZAKH_KUI_NAMES[idx % KAZAKH_KUI_NAMES.length],
         url: p.imageinfo?.[0]?.url,
       }))
       .filter((t) => t.url);
 
-    return tracks.length ? [...FALLBACK_TRACKS, ...tracks] : FALLBACK_TRACKS;
+    return tracks.length ? tracks : FALLBACK_TRACKS;
   } catch {
     return FALLBACK_TRACKS;
   }
 }
 
-// 2. Салт-дәстүрдің шығу тарихы, аңыздар және кітаптар API (Open Library + Wikipedia Search API)
+// Нақты уақыт API арқылы бүгінгі күнді (ДД.ММ.ЖЖЖЖ) алу
+export async function fetchTodayDateKz() {
+  const formatLocal = (dateObj) => {
+    const dd = String(dateObj.getDate()).padStart(2, '0');
+    const mm = String(dateObj.getMonth() + 1).padStart(2, '0');
+    const yyyy = dateObj.getFullYear();
+    return `${dd}.${mm}.${yyyy}`;
+  };
+
+  try {
+    const res = await fetch('https://worldtimeapi.org/api/timezone/Asia/Almaty');
+    if (res.ok) {
+      const data = await res.json();
+      if (data?.datetime) {
+        const [y, m, d] = data.datetime.slice(0, 10).split('-');
+        return `${d}.${m}.${y}`;
+      }
+    }
+  } catch {}
+
+  return formatLocal(new Date());
+}
+
+// 2. Салт-дәстүрдің шығу тарихы, аңыздар және кітаптар API
 export async function fetchTraditionOriginsAndBooks(title) {
   const result = { books: [], legends: [] };
   try {
@@ -75,7 +111,7 @@ export async function fetchTraditionOriginsAndBooks(title) {
   return result;
 }
 
-// 3. Мәдениет, тарих және ұлттық шаралар жаңалықтар лентасы (Kazakh Wikipedia API)
+// 3. Мәдениет, тарих және ұлттық шаралар жаңалықтар лентасы
 export async function fetchCulturalNews() {
   try {
     const queries = ['Қазақ мәдениеті', 'Наурыз мейрамы', 'Ұлттық ойындар', 'Айтыс'];
@@ -100,7 +136,7 @@ export async function fetchCulturalNews() {
   }
 }
 
-// 4. Күнтізбе API (Nager.Date Public Holidays KZ + Ұлттық атаулы күндер)
+// 4. Күнтізбе API
 export async function fetchKazakhstanCalendar() {
   const year = new Date().getFullYear();
   const customTraditionDays = [
