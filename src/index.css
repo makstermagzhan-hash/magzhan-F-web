@@ -766,3 +766,44 @@ body.light .main-wrap,
 [data-theme='light'] .main-wrap {
   background: transparent !important;
 }
+
+/* ================= ОЮ-ӨРНЕКТІ АНЫҚ КӨРСЕТУ (ЖАРЫҚ ЖӘНЕ ҚАРАҢҒЫ РЕЖИМ) ================= */
+.app-shell,
+main,
+.zp-offset,
+.main-wrap {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: var(--kazakh-oyu-dark);
+  background-repeat: repeat;
+  background-size: 148px 148px;
+  opacity: 0.95;
+}
+
+body.light::before,
+[data-theme='light'] body::before {
+  background-image: var(--kazakh-oyu-light);
+  opacity: 1;
+}
+
+.app-shell {
+  position: relative;
+  z-index: 1;
+}
+
+/* Батырмалардың оюлы жиегін де айқындау */
+.zp-oyu-btn,
+.zp-btn-primary,
+.btn-gold {
+  border-radius: 22px 4px 22px 4px !important;
+  border: 1.5px solid #ffd166 !important;
+  box-shadow: 0 6px 20px rgba(229, 169, 60, 0.35) !important;
+}
