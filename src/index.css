@@ -1,49 +1,49 @@
 ﻿@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --bg: #120c07;
-  --surface: #1d130b;
-  --surface-2: #2b1c10;
-  --card: #1d130b;
-  --text: #fdf7ec;
-  --muted: #d4c2a5;
-  --gold: #eab043;
-  --gold-bright: #ffd670;
+  --bg: #0c0907;
+  --surface: #17110c;
+  --surface-2: #241a12;
+  --card: #17110c;
+  --text: #fbf6ee;
+  --muted: #c2b29b;
+  --gold: #e5a93c;
+  --gold-bright: #ffd166;
   --terracotta: #b84a1e;
-  --turquoise: #1fa396;
-  --border: rgba(234, 176, 67, 0.34);
-  --border-strong: rgba(234, 176, 67, 0.72);
+  --turquoise: #1d9a8e;
+  --border: rgba(229, 169, 60, 0.28);
+  --border-strong: rgba(229, 169, 60, 0.65);
 
-  /* Тек қазақ ою-өрнегі: Қошқармүйіз + Тұмарша + Ромб өрнектері */
-  --koshkar-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23eab043' stroke-opacity='0.22' stroke-width='1.6'%3E%3C!-- Орталық тұмарша ромбы --%3E%3Cpolygon points='80,52 108,80 80,108 52,80' stroke='%23ffd670' stroke-opacity='0.26'/%3E%3Cpolygon points='80,64 96,80 80,96 64,80' stroke='%231fa396' stroke-opacity='0.24'/%3E%3Ccircle cx='80' cy='80' r='5' fill='%23eab043' fill-opacity='0.28'/%3E%3C!-- Жоғарғы қошқармүйіз --%3E%3Cpath d='M80 48 C64 48 54 34 62 22 C68 14 78 20 74 28 C72 33 66 31 68 27'/%3E%3Cpath d='M80 48 C96 48 106 34 98 22 C92 14 82 20 86 28 C88 33 94 31 92 27'/%3E%3C!-- Төменгі қошқармүйіз --%3E%3Cpath d='M80 112 C64 112 54 126 62 138 C68 146 78 140 74 132 C72 127 66 129 68 133'/%3E%3Cpath d='M80 112 C96 112 106 126 98 138 C92 146 82 140 86 132 C88 127 94 129 92 133'/%3E%3C!-- Сол жақ қошқармүйіз --%3E%3Cpath d='M48 80 C48 64 34 54 22 62 C14 68 20 78 28 74 C33 72 31 66 27 68'/%3E%3Cpath d='M48 80 C48 96 34 106 22 98 C14 92 20 82 28 86 C33 88 31 94 27 92'/%3E%3C!-- Оң жақ қошқармүйіз --%3E%3Cpath d='M112 80 C112 64 126 54 138 62 C146 68 140 78 132 74 C127 72 129 66 133 68'/%3E%3Cpath d='M112 80 C112 96 126 106 138 98 C146 92 140 82 132 86 C127 88 129 94 133 92'/%3E%3C!-- Бұрыштық сыңармүйіздер --%3E%3Cpath d='M0 0 Q24 8 20 28 T40 40' stroke='%23b84a1e' stroke-opacity='0.24'/%3E%3Cpath d='M160 0 Q136 8 140 28 T120 40' stroke='%23b84a1e' stroke-opacity='0.24'/%3E%3Cpath d='M0 160 Q24 152 20 132 T40 120' stroke='%23b84a1e' stroke-opacity='0.24'/%3E%3Cpath d='M160 160 Q136 152 140 132 T120 120' stroke='%23b84a1e' stroke-opacity='0.24'/%3E%3C/g%3E%3C/svg%3E");
-
-  --oyu-border: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='18' viewBox='0 0 96 18'%3E%3Cpath d='M0 9 C12 1 20 1 24 9 C28 17 36 17 48 9 C60 1 68 1 72 9 C76 17 84 17 96 9' fill='none' stroke='%23eab043' stroke-width='2' stroke-opacity='0.75'/%3E%3Ccircle cx='24' cy='9' r='2.5' fill='%23ffd670'/%3E%3Ccircle cx='72' cy='9' r='2.5' fill='%231fa396'/%3E%3C/svg%3E");
+  --koshkar-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%23e5a93c' stroke-width='1.5' stroke-opacity='0.14'%3E%3Cpath d='M70 16 C50 16 38 32 50 46 C57 54 68 48 64 38 C61 31 52 33 55 39 M70 16 C90 16 102 32 90 46 C83 54 72 48 76 38 C79 31 88 33 85 39'/%3E%3Cpath d='M70 124 C50 124 38 108 50 94 C57 86 68 92 64 102 C61 109 52 107 55 101 M70 124 C90 124 102 108 90 94 C83 86 72 92 76 102 C79 109 88 107 85 101'/%3E%3Cpolygon points='70,54 86,70 70,86 54,70'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 [data-theme='light'],
 body.light {
-  --bg: #f7efe0;
-  --surface: #fff9ee;
-  --surface-2: #efe1c6;
-  --card: #fff9ee;
-  --text: #24160b;
-  --muted: #6b5239;
+  --bg: #f8f1e4;
+  --surface: #fffaf0;
+  --surface-2: #f2e4cc;
+  --card: #fffaf0;
+  --text: #23170d;
+  --muted: #6b533b;
   --gold: #b87414;
-  --gold-bright: #965906;
-  --border: rgba(184, 116, 20, 0.34);
-  --border-strong: rgba(184, 116, 20, 0.72);
+  --gold-bright: #9c5d08;
+  --border: rgba(184, 116, 20, 0.3);
+  --border-strong: rgba(184, 116, 20, 0.7);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
   font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   background-color: var(--bg);
-  background-image:
-    radial-gradient(circle at 15% 12%, rgba(234, 176, 67, 0.12), transparent 38%),
-    radial-gradient(circle at 85% 22%, rgba(184, 74, 30, 0.13), transparent 40%),
-    radial-gradient(circle at 50% 85%, rgba(31, 163, 150, 0.1), transparent 45%),
-    var(--koshkar-pattern);
+  background-image: var(--koshkar-pattern);
   background-repeat: repeat;
-  background-size: auto, auto, auto, 160px 160px;
   background-attachment: fixed;
   color: var(--text);
   line-height: 1.55;
@@ -58,668 +58,127 @@ body {
 
 main {
   flex: 1;
-}
-
-@media (min-width: 960px) {
-  .zp-offset {
-    padding-left: 76px;
-  }
-}
-
-/* ================= СОЛ ЖАҚ ШАҢЫРАҚ ПАНЕЛІ ================= */
-.zp-sidebar {
-  position: fixed;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 76px;
-  background: var(--surface);
-  background-image: var(--koshkar-pattern);
-  border-right: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  padding: 16px 0 20px;
-  z-index: 120;
-}
-
-.zp-sidebar__logo {
-  width: 48px;
-  height: 48px;
-  border-radius: 16px 4px 16px 4px;
-  background: linear-gradient(135deg, #2c1d11 0%, #17110c 100%);
-  border: 1.5px solid var(--gold);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  box-shadow: 0 6px 18px rgba(229, 169, 60, 0.25);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.zp-sidebar__logo:hover {
-  transform: rotate(15deg) scale(1.06);
-  box-shadow: 0 8px 24px rgba(229, 169, 60, 0.45);
-}
-
-.zp-sidebar__icons {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.zp-side-btn {
-  position: relative;
-  width: 44px;
-  height: 44px;
-  border-radius: 14px 4px 14px 4px;
-  border: 1px solid transparent;
-  background: transparent;
-  color: var(--muted);
-  font-size: 18px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.zp-side-btn:hover {
-  background: var(--surface-2);
-  color: var(--gold-bright);
-  border-color: var(--border);
-}
-
-.zp-side-btn.is-on {
-  background: linear-gradient(135deg, rgba(229, 169, 60, 0.24), rgba(184, 74, 30, 0.2));
-  color: var(--gold-bright);
-  border-color: var(--gold);
-}
-
-.zp-side-btn[data-tip]:hover::after {
-  content: attr(data-tip);
-  position: absolute;
-  left: 56px;
-  background: var(--surface-2);
-  color: var(--gold-bright);
-  border: 1px solid var(--gold);
-  padding: 5px 12px;
-  border-radius: 12px 2px 12px 2px;
-  font-size: 12px;
-  font-weight: 600;
-  white-space: nowrap;
-  pointer-events: none;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
-}
-
-/* ================= ҮСТІҢГІ ОЮЛЫ НАВИГАЦИЯ ================= */
-.zp-topbar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 76px;
-  padding: 14px 24px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  background: linear-gradient(180deg, rgba(12, 9, 7, 0.96) 0%, rgba(12, 9, 7, 0.72) 75%, transparent 100%);
-  z-index: 110;
-  pointer-events: none;
-}
-
-body.light .zp-topbar {
-  background: linear-gradient(180deg, rgba(248, 241, 228, 0.96) 0%, rgba(248, 241, 228, 0.7) 75%, transparent 100%);
-}
-
-@media (min-width: 960px) {
-  .zp-topbar {
-    left: 76px;
-    padding-left: 28px;
-  }
-}
-
-.zp-topbar > * {
-  pointer-events: auto;
-}
-
-.zp-pill-nav {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  height: 44px;
-  padding: 4px 6px;
-  border: 1px solid var(--border-strong);
-  border-radius: 18px 4px 18px 4px;
-  background: var(--surface);
-  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
-}
-
-.zp-pill-nav button {
-  height: 34px;
-  padding: 0 14px;
-  border: 1px solid transparent;
-  border-radius: 14px 3px 14px 3px;
-  background: transparent;
-  color: var(--muted);
-  font-family: inherit;
-  font-size: 13.5px;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: all 0.2s ease;
-}
-
-.zp-pill-nav button:hover {
-  color: var(--gold-bright);
-  background: rgba(229, 169, 60, 0.12);
-  border-color: var(--border);
-}
-
-.zp-pill-nav button.is-on {
-  background: linear-gradient(135deg, #e5a93c 0%, #c87d1c 100%);
-  color: #140d07;
-  font-weight: 700;
-  box-shadow: 0 4px 14px rgba(229, 169, 60, 0.4);
-}
-
-.zp-topbar__right {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-/* ================= ОЮҒА ҰҚСАС БАТЫРМАЛАР (.zp-oyu-btn, .zp-chip) ================= */
-.zp-oyu-btn,
-.zp-btn-primary,
-.btn-gold {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  height: 48px;
-  padding: 0 28px;
-  border-radius: 22px 4px 22px 4px;
-  border: 1.5px solid #ffd166;
-  background: linear-gradient(135deg, #e5a93c 0%, #b86e14 100%);
-  color: #140d07 !important;
-  font-family: inherit;
-  font-size: 15px;
-  font-weight: 800;
-  letter-spacing: 0.01em;
-  cursor: pointer;
-  box-shadow: 0 6px 20px rgba(229, 169, 60, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease, border-radius 0.25s ease;
-}
-
-/* Батырманың екі шетіндегі зергерлік өрнек нүктелері */
-.zp-oyu-btn::before,
-.zp-oyu-btn::after,
-.zp-btn-primary::before,
-.zp-btn-primary::after {
-  content: '❖';
-  font-size: 11px;
-  color: #4a2805;
-  opacity: 0.75;
-  transition: transform 0.25s ease;
-}
-
-.zp-oyu-btn:hover,
-.zp-btn-primary:hover,
-.btn-gold:hover {
-  transform: translateY(-2px);
-  border-radius: 4px 22px 4px 22px;
-  box-shadow: 0 10px 28px rgba(229, 169, 60, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.65);
-}
-
-.zp-oyu-btn:hover::before,
-.zp-btn-primary:hover::before {
-  transform: rotate(90deg);
-}
-
-.zp-oyu-btn:hover::after,
-.zp-btn-primary:hover::after {
-  transform: rotate(-90deg);
-}
-
-.zp-oyu-btn:active,
-.zp-btn-primary:active {
-  transform: scale(0.96);
-}
-
-.zp-btn-dark,
-.btn-outline {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  height: 48px;
-  padding: 0 24px;
-  border-radius: 22px 4px 22px 4px;
-  border: 1.5px solid var(--border-strong);
-  background: var(--surface);
-  color: var(--gold-bright) !important;
-  font-family: inherit;
-  font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.zp-btn-dark:hover,
-.btn-outline:hover {
-  background: var(--surface-2);
-  border-radius: 4px 22px 4px 22px;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 22px rgba(229, 169, 60, 0.22);
-}
-
-.zp-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 40px;
-  padding: 0 15px;
-  border-radius: 16px 3px 16px 3px;
-  border: 1px solid var(--border-strong);
-  background: var(--surface);
-  color: var(--text);
-  font-size: 13.5px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.zp-chip:hover {
-  background: var(--surface-2);
-  border-radius: 3px 16px 3px 16px;
-  border-color: var(--gold);
-  transform: translateY(-1px);
-}
-
-.zp-chip--white {
-  background: linear-gradient(135deg, #e5a93c 0%, #c87d1c 100%);
-  color: #140d07;
-  border-color: #ffd166;
-  font-weight: 700;
-}
-
-.zp-chip--accent {
-  background: rgba(29, 154, 142, 0.16);
-  border-color: rgba(29, 154, 142, 0.55);
-  color: #4ee2d2;
-}
-
-/* ================= ҰЛТТЫҚ HERO БӨЛІМІ (ДАЛА, КҮН, КИІЗ ҮЙ, ОЮ) ================= */
-.zp-hero {
-  position: relative;
-  padding: 118px 24px 54px;
-  text-align: center;
-  border-bottom: 1px solid var(--border);
-  background:
-    radial-gradient(circle at 84% 28%, rgba(255, 209, 102, 0.28) 0%, rgba(229, 169, 60, 0.08) 120px, transparent 260px),
-    radial-gradient(ellipse at 50% 0%, rgba(184, 74, 30, 0.22) 0%, transparent 65%),
-    var(--koshkar-pattern);
-}
-
-.zp-hero::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 16px;
-  background-image: var(--oyu-border);
-  background-repeat: repeat-x;
-}
-
-.zp-hero__inner {
-  max-width: 900px;
-  margin: 0 auto;
-}
-
-.zp-hero__badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 16px;
-  border-radius: 16px 3px 16px 3px;
-  border: 1px solid var(--border-strong);
-  background: var(--surface);
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 600;
-  margin-bottom: 20px;
-}
-
-.zp-hero__badge span {
-  color: var(--gold-bright);
-  font-weight: 700;
-}
-
-.zp-hero h1 {
-  font-size: clamp(2.05rem, 5vw, 3.65rem);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  background: linear-gradient(180deg, #fff6e0 0%, #e5a93c 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  margin-bottom: 18px;
-}
-
-body.light .zp-hero h1 {
-  background: linear-gradient(180deg, #3a200a 0%, #a8640d 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.zp-hero p {
-  max-width: 600px;
-  margin: 0 auto 28px;
-  color: var(--muted);
-  font-size: clamp(0.96rem, 1.6vw, 1.08rem);
-}
-
-.zp-hero__actions {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 14px;
-}
-
-/* ================= ЗЕРГЕРЛІК БҰЙЫМ / ТҰМАР КАРТОЧКАЛАР (.zp-buyim-card) ================= */
-.main-wrap {
   width: 100%;
-  max-width: 1320px;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 28px 34px 72px;
+  padding: 28px 24px 64px;
 }
 
-.zp-sec-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin: 52px 0 24px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--border);
-  position: relative;
+/* ================= ІЗДЕУ ЖӘНЕ 8 САНАТ БАТЫРМАЛАРЫ ================= */
+input[type="search"],
+input[type="text"],
+input[type="password"],
+select,
+textarea {
+  font-family: inherit;
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  border: 1.5px solid var(--border-strong) !important;
+  border-radius: 14px !important;
+  padding: 12px 16px !important;
+  font-size: 0.95rem !important;
+  outline: none !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
-.zp-sec-head::after {
-  content: '❖';
-  position: absolute;
-  left: 50%;
-  bottom: -11px;
-  transform: translateX(-50%);
-  background: var(--bg);
-  padding: 0 10px;
-  color: var(--gold);
-  font-size: 13px;
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--gold-bright) !important;
+  box-shadow: 0 0 0 3px rgba(229, 169, 60, 0.2) !important;
+  background: var(--surface-2) !important;
 }
 
-.zp-sec-head h2 {
-  font-size: clamp(1.4rem, 2.6vw, 2rem);
-  font-weight: 700;
-  color: var(--gold-bright);
+input::placeholder {
+  color: var(--muted) !important;
+  opacity: 0.85;
 }
 
-/* 4 Ұлттық Бұйым / Жәдігер карточкасы */
-.zp-steps {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 24px;
+.categories-bar,
+.cat-list,
+.filters-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin: 16px 0 24px !important;
 }
 
-.zp-step {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: 215px;
-  padding: 22px 20px;
-  border: 1.5px solid var(--border-strong);
-  border-radius: 26px 6px 26px 6px;
-  background:
-    radial-gradient(circle at top right, rgba(229, 169, 60, 0.14), transparent 60%),
-    var(--surface);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), inset 0 0 0 4px rgba(229, 169, 60, 0.05);
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+.categories-bar button,
+.cat-list button,
+.filters-row button,
+.cat-btn,
+.filter-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  border: 1.5px solid var(--border) !important;
+  border-radius: 999px !important;
+  padding: 8px 16px !important;
+  font-family: inherit !important;
+  font-size: 0.88rem !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
 }
 
-/* Тұмар / күміс алқа ілгегі */
-.zp-step::before {
-  content: '';
-  position: absolute;
-  top: -7px;
-  left: 50%;
-  transform: translateX(-50%) rotate(45deg);
-  width: 12px;
-  height: 12px;
-  background: var(--gold);
-  border: 2px solid var(--bg);
+.categories-bar button:hover,
+.cat-list button:hover,
+.filters-row button:hover,
+.cat-btn:hover,
+.filter-btn:hover {
+  border-color: var(--gold-bright) !important;
+  color: var(--gold-bright) !important;
+  background: var(--surface-2) !important;
+  transform: translateY(-2px);
 }
 
-.zp-step:hover {
-  transform: translateY(-5px);
-  border-color: var(--gold-bright);
-  box-shadow: 0 16px 36px rgba(229, 169, 60, 0.25);
+.categories-bar button.active,
+.categories-bar button.is-active,
+.categories-bar button[aria-pressed="true"],
+.cat-list button.active,
+.cat-btn.active {
+  background: linear-gradient(135deg, #e5a93c 0%, #c87d1c 100%) !important;
+  color: #140d07 !important;
+  border-color: #ffd166 !important;
+  font-weight: 700 !important;
+  box-shadow: 0 6px 18px rgba(229, 169, 60, 0.35) !important;
 }
 
-.zp-step__ico {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 14px 3px 14px 3px;
-  border: 1px solid rgba(255, 209, 102, 0.6);
-  color: #fff;
-  font-size: 18px;
-  font-weight: 700;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-}
-
-.zp-step h3 {
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--gold-bright);
-  margin-bottom: 6px;
-}
-
-.zp-step p {
-  font-size: 13.5px;
-  color: var(--muted);
-  line-height: 1.4;
-}
-
-/* Күннің дәстүрі (Зергерлік сандықша стилі) */
-.zp-beam-card {
-  position: relative;
-  overflow: hidden;
-  border-radius: 28px 6px 28px 6px;
-  border: 1.5px solid var(--gold);
-  background:
-    radial-gradient(circle at 90% 20%, rgba(29, 154, 142, 0.16), transparent 50%),
-    linear-gradient(135deg, rgba(229, 169, 60, 0.14) 0%, var(--surface) 60%);
-  padding: 26px 30px;
-  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.45), inset 0 0 0 5px rgba(229, 169, 60, 0.06);
-}
-
-.zp-beam-card::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 12px;
-  background-image: var(--oyu-border);
-  background-repeat: repeat-x;
-}
-
-/* Дәстүрлер каталогының карточкалары — Тұмар / Әшекей пішінді */
+/* ================= КАРТОЧКАЛАР ТОРЫ ================= */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
-  gap: 24px 20px;
+  grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+  gap: 22px;
+  align-items: stretch;
 }
 
 .grid > * {
-  position: relative;
-  border-radius: 24px 6px 24px 6px !important;
-  border: 1.5px solid var(--border-strong) !important;
-  background: var(--surface) !important;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3), inset 0 0 0 4px rgba(229, 169, 60, 0.04) !important;
-  overflow: hidden;
-  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
 .grid > *:hover {
-  transform: translateY(-5px);
-  border-color: var(--gold-bright) !important;
-  box-shadow: 0 18px 40px rgba(229, 169, 60, 0.25) !important;
+  transform: translateY(-4px);
+  border-color: var(--gold-bright);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
 }
 
-/* FAQ аккордеон (Оюлы жиекпен) */
-.zp-faq {
-  max-width: 820px;
-  margin: 60px auto 20px;
-}
-
-.zp-faq__item {
-  border: 1px solid var(--border-strong);
-  border-radius: 20px 4px 20px 4px;
-  background: var(--surface);
-  margin-bottom: 12px;
-  overflow: hidden;
-}
-
-.zp-faq__item summary {
-  padding: 18px 24px;
-  font-size: 16.5px;
-  font-weight: 700;
-  color: var(--gold-bright);
-  cursor: pointer;
-  list-style: none;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.zp-faq__item summary::-webkit-details-marker {
-  display: none;
-}
-
-.zp-faq__item p {
-  padding: 0 24px 20px;
-  color: var(--muted);
-  font-size: 14.5px;
-  line-height: 1.65;
-}
-
-/* ================= ҰЛТТЫҚ ОЮЛЫ ФУТЕР ================= */
-.zp-foot {
-  padding: 20px 24px 28px;
-}
-
-.zp-foot__card {
-  position: relative;
-  overflow: hidden;
-  border: 1.5px solid var(--border-strong);
-  border-radius: 28px 6px 28px 6px;
-  background: var(--surface);
-  background-image: var(--koshkar-pattern);
-  padding: 44px 44px 28px;
-}
-
-.zp-foot__card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 14px;
-  background-image: var(--oyu-border);
-  background-repeat: repeat-x;
-}
-
-/* ================= МОБИЛЬДІ БЕЙІМДЕЛУ ================= */
-.zp-mob-nav {
-  display: none;
-}
-
-@media (max-width: 959px) {
-  .zp-sidebar,
-  .zp-pill-nav {
-    display: none;
+@media (max-width: 640px) {
+  main {
+    padding: 18px 14px 56px;
   }
-
-  .zp-topbar {
-    left: 0;
-    padding: 12px 16px;
-  }
-
-  .zp-hero {
-    padding: 94px 16px 36px;
-  }
-
-  .main-wrap {
-    padding: 18px 16px 96px;
-  }
-
-  .zp-steps {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .zp-mob-nav {
-    position: fixed;
-    bottom: 12px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 130;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    padding: 6px 8px;
-    border-radius: 22px 4px 22px 4px;
-    border: 1.5px solid var(--gold);
-    background: rgba(23, 17, 12, 0.95);
-    backdrop-filter: blur(14px);
-    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.8);
-  }
-
-  .zp-mob-nav button {
-    height: 36px;
-    padding: 0 12px;
-    border: 0;
-    border-radius: 14px 3px 14px 3px;
-    background: transparent;
-    color: var(--muted);
-    font-size: 12.5px;
-    font-weight: 700;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-
-  .zp-mob-nav button.is-on {
-    background: var(--gold);
-    color: #140d07;
-  }
-}
-
-@media (max-width: 560px) {
-  .zp-steps {
+  .grid {
     grid-template-columns: 1fr;
-  }
-
-  .zp-foot__card {
-    padding: 32px 20px 24px;
+    gap: 16px;
   }
 }
-
