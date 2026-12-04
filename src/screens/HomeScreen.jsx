@@ -101,125 +101,13 @@ export default function HomeScreen({ setScreen, openDetails }) {
       </section>
 
       <div className="main-wrap">
-        {/* 4 Ұлттық Бұйым / Тұмар карточкасы */}
-        <div className="zp-steps">
-          <div className="zp-step">
-            <span className="zp-step__ico" style={{ background: 'linear-gradient(135deg, #d99b26, #9c5d08)' }}>❖</span>
-            <div>
-              <h3>{totalCount} салт-дәстүр</h3>
-              <p>Бала тәрбиесі, үйлену ғұрпы, қонақжайлылық пен ұлттық ойындар жәдігері</p>
-            </div>
-          </div>
-          <div className="zp-step">
-            <span className="zp-step__ico" style={{ background: 'linear-gradient(135deg, #b84a1e, #7c2d12)' }}>◈</span>
-            <div>
-              <h3>Білім ұяшығы</h3>
-              <p>Әрбір дәстүрдің мағынасын тұмар-карточкалар арқылы аударып оқыңыз</p>
-            </div>
-          </div>
-          <div className="zp-step">
-            <span className="zp-step__ico" style={{ background: 'linear-gradient(135deg, #1d9a8e, #0f5e56)' }}>✦</span>
-            <div>
-              <h3>Зияткер сайысы</h3>
-              <p>Ұлттық таным мен әдет-ғұрып бойынша біліміңізді сынап, ұпай жинаңыз</p>
-            </div>
-          </div>
-          <div className="zp-step">
-            <span className="zp-step__ico" style={{ background: 'linear-gradient(135deg, #8b5cf6, #4c1d95)' }}>♪</span>
-            <div>
-              <h3>Күйлер мен кітаптар</h3>
-              <p>Құрманғазы мен Тәттімбет күйлері, Wikipedia деректері және мерекелер күнтізбесі</p>
-            </div>
-          </div>
-        </div>
-
-        {/* Күннің дәстүрі (Зергерлік сандықша карточкасы) */}
-        {dailyTradition && (
-          <div className="zp-beam-card" style={{ marginTop: '36px' }}>
-            <div
-              style={{
-                display: 'flex',
-                flexWrap: 'wrap',
-                alignItems: 'center',
-                gap: '26px',
-              }}
-            >
-              <div
-                style={{
-                  width: '240px',
-                  height: '165px',
-                  borderRadius: '20px 4px 20px 4px',
-                  border: '1.5px solid var(--gold)',
-                  overflow: 'hidden',
-                  background: '#241a12',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  flexShrink: 0,
-                }}
-              >
-                <img
-                  src={dailyPhoto}
-                  alt={dailyTradition.title}
-                  onError={() => setDailyPhoto(dailyTradition.image)}
-                  style={
-                    dailyPhoto === dailyTradition.image
-                      ? { width: '125px', height: '125px', objectFit: 'contain' }
-                      : { width: '100%', height: '100%', objectFit: 'cover' }
-                  }
-                />
-              </div>
-
-              <div style={{ flex: 1, minWidth: '240px' }}>
-                <span
-                  style={{
-                    display: 'inline-block',
-                    background: 'var(--terracotta)',
-                    color: '#fff',
-                    fontSize: '12px',
-                    fontWeight: 700,
-                    padding: '4px 14px',
-                    borderRadius: '14px 3px 14px 3px',
-                    marginBottom: '10px',
-                  }}
-                >
-                  ❖ Күннің дәстүрі · Оқылған: {readCount}/{totalCount} ({percent}%)
-                </span>
-                <h2 style={{ fontSize: '1.8rem', fontWeight: 700, color: 'var(--gold-bright)', marginBottom: '8px' }}>
-                  {dailyTradition.title}
-                </h2>
-                <p style={{ color: 'var(--muted)', marginBottom: '18px', maxWidth: '640px' }}>
-                  {dailyTradition.shortDesc}
-                </p>
-                <button className="zp-oyu-btn" onClick={() => openDetails(dailyTradition)}>
-                  Толығырақ оқу
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Танымал дәстүрлер (Тұмар карточкалар) */}
-        <div className="zp-sec-head">
-          <h2>Танымал дәстүрлер мен бұйымдар</h2>
-          <button className="zp-chip" onClick={() => setScreen('traditions')}>
-            Барлығын көру ❖
-          </button>
-        </div>
-
-        <div className="grid">
-          {traditions.slice(0, 6).map((item) => (
-            <TraditionCard key={item.id} item={item} onSelect={openDetails} />
-          ))}
-        </div>
-
-        {/* Мәдени лента және Ұлттық күнтізбе */}
+        {/* БАС ЖАҒЫНА ҚОЙЫЛҒАН: Мәдениет және тарих лентасы мен Ұлттық мерекелер күнтізбесі */}
         <div
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
             gap: '22px',
-            marginTop: '56px',
+            marginBottom: '36px',
           }}
         >
           <div
@@ -382,6 +270,118 @@ export default function HomeScreen({ setScreen, openDetails }) {
               })}
             </div>
           </div>
+        </div>
+
+        {/* 4 Ұлттық Бұйым / Тұмар карточкасы */}
+        <div className="zp-steps">
+          <div className="zp-step">
+            <span className="zp-step__ico" style={{ background: 'linear-gradient(135deg, #d99b26, #9c5d08)' }}>❖</span>
+            <div>
+              <h3>{totalCount} салт-дәстүр</h3>
+              <p>Бала тәрбиесі, үйлену ғұрпы, қонақжайлылық пен ұлттық ойындар жәдігері</p>
+            </div>
+          </div>
+          <div className="zp-step">
+            <span className="zp-step__ico" style={{ background: 'linear-gradient(135deg, #b84a1e, #7c2d12)' }}>◈</span>
+            <div>
+              <h3>Білім ұяшығы</h3>
+              <p>Әрбір дәстүрдің мағынасын тұмар-карточкалар арқылы аударып оқыңыз</p>
+            </div>
+          </div>
+          <div className="zp-step">
+            <span className="zp-step__ico" style={{ background: 'linear-gradient(135deg, #1d9a8e, #0f5e56)' }}>✦</span>
+            <div>
+              <h3>Зияткер сайысы</h3>
+              <p>Ұлттық таным мен әдет-ғұрып бойынша біліміңізді сынап, ұпай жинаңыз</p>
+            </div>
+          </div>
+          <div className="zp-step">
+            <span className="zp-step__ico" style={{ background: 'linear-gradient(135deg, #8b5cf6, #4c1d95)' }}>♪</span>
+            <div>
+              <h3>Күйлер мен кітаптар</h3>
+              <p>Құрманғазы мен Тәттімбет күйлері, Wikipedia деректері және мерекелер күнтізбесі</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Күннің дәстүрі */}
+        {dailyTradition && (
+          <div className="zp-beam-card" style={{ marginTop: '36px' }}>
+            <div
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                gap: '26px',
+              }}
+            >
+              <div
+                style={{
+                  width: '240px',
+                  height: '165px',
+                  borderRadius: '20px 4px 20px 4px',
+                  border: '1.5px solid var(--gold)',
+                  overflow: 'hidden',
+                  background: '#241a12',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flexShrink: 0,
+                }}
+              >
+                <img
+                  src={dailyPhoto}
+                  alt={dailyTradition.title}
+                  onError={() => setDailyPhoto(dailyTradition.image)}
+                  style={
+                    dailyPhoto === dailyTradition.image
+                      ? { width: '125px', height: '125px', objectFit: 'contain' }
+                      : { width: '100%', height: '100%', objectFit: 'cover' }
+                  }
+                />
+              </div>
+
+              <div style={{ flex: 1, minWidth: '240px' }}>
+                <span
+                  style={{
+                    display: 'inline-block',
+                    background: 'var(--terracotta)',
+                    color: '#fff',
+                    fontSize: '12px',
+                    fontWeight: 700,
+                    padding: '4px 14px',
+                    borderRadius: '14px 3px 14px 3px',
+                    marginBottom: '10px',
+                  }}
+                >
+                  ❖ Күннің дәстүрі · Оқылған: {readCount}/{totalCount} ({percent}%)
+                </span>
+                <h2 style={{ fontSize: '1.8rem', fontWeight: 700, color: 'var(--gold-bright)', marginBottom: '8px' }}>
+                  {dailyTradition.title}
+                </h2>
+                <p style={{ color: 'var(--muted)', marginBottom: '18px', maxWidth: '640px' }}>
+                  {dailyTradition.shortDesc}
+                </p>
+                <button className="zp-oyu-btn" onClick={() => openDetails(dailyTradition)}>
+                  Толығырақ оқу
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Танымал дәстүрлер */}
+        <div className="zp-sec-head">
+          <h2>Танымал дәстүрлер мен бұйымдар</h2>
+          <button className="zp-chip" onClick={() => setScreen('traditions')}>
+            Барлығын көру ❖
+          </button>
+        </div>
+
+        <div className="grid">
+          {traditions.slice(0, 6).map((item) => (
+            <TraditionCard key={item.id} item={item} onSelect={openDetails} />
+          ))}
         </div>
 
         {/* FAQ */}
