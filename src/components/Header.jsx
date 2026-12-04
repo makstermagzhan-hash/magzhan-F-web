@@ -83,11 +83,14 @@ export default function Header({ screen, setScreen }) {
 
   return (
     <>
-      {/* Сол жақ тік Sidebar (Desktop) */}
+      {/* Сол жақ Шаңырақ панелі */}
       <aside className="zp-sidebar" aria-label="Негізгі панель">
-        <div className="zp-sidebar__logo" onClick={() => setScreen('home')} title="Қазақстан дәстүрлері">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c8ff5a" strokeWidth="2.2">
-            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+        <div className="zp-sidebar__logo" onClick={() => setScreen('home')} title="Қазақстан дәстүрлері — Шаңырақ">
+          {/* Шаңырақ SVG символы */}
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="#ffd166" strokeWidth="2">
+            <circle cx="16" cy="16" r="12" />
+            <circle cx="16" cy="16" r="7" />
+            <path d="M9 9L23 23M23 9L9 23M16 4V28M4 16H28" strokeWidth="1.5" />
           </svg>
         </div>
 
@@ -102,7 +105,7 @@ export default function Header({ screen, setScreen }) {
           <button
             className={`zp-side-btn ${screen === 'traditions' ? 'is-on' : ''}`}
             onClick={() => setScreen('traditions')}
-            data-tip="Дәстүрлер каталогы"
+            data-tip="Дәстүрлер бұйымы"
           >
             ❖
           </button>
@@ -111,7 +114,7 @@ export default function Header({ screen, setScreen }) {
             onClick={() => setScreen('cards')}
             data-tip="Білім ұяшығы"
           >
-            ▤
+            ◈
           </button>
           <button
             className={`zp-side-btn ${screen === 'quiz' ? 'is-on' : ''}`}
@@ -132,13 +135,13 @@ export default function Header({ screen, setScreen }) {
         <button
           className="zp-side-btn"
           onClick={() => setDark(!dark)}
-          data-tip={dark ? 'Жарық режим' : 'Қараңғы режим'}
+          data-tip={dark ? 'Күндізгі дала' : 'Түнгі дала'}
         >
           {dark ? '☀' : '◐'}
         </button>
       </aside>
 
-      {/* Үстіңгі капсула-навигация */}
+      {/* Үстіңгі оюлы капсула-навигация */}
       <header className="zp-topbar">
         <nav className="zp-pill-nav" aria-label="Бөлімдер">
           {navItems.map((item) => (
@@ -153,12 +156,11 @@ export default function Header({ screen, setScreen }) {
         </nav>
 
         <div className="zp-topbar__right">
-          {/* Қазақша күй батырмасы */}
           <div className="zp-chip zp-chip--accent">
             <span onClick={toggleMusic} style={{ cursor: 'pointer' }}>
               {playing ? `♪ ${currentKuiName}` : '♪ Күй: Өшірулі'}
             </span>
-            <span onClick={nextTrack} title="Келесі күй" style={{ cursor: 'pointer', opacity: 0.8 }}>
+            <span onClick={nextTrack} title="Келесі күй" style={{ cursor: 'pointer', opacity: 0.85 }}>
               ⏭
             </span>
           </div>
@@ -181,13 +183,13 @@ export default function Header({ screen, setScreen }) {
             </button>
           ) : (
             <button className="zp-chip zp-chip--white" onClick={() => setScreen('admin')}>
-              Кіру
+              ❖ Кіру
             </button>
           )}
         </div>
       </header>
 
-      {/* Мобильді экранға арналған төменгі капсула-мәзір */}
+      {/* Мобильді оюлы төменгі панель */}
       <nav className="zp-mob-nav" aria-label="Мобильді мәзір">
         <button className={screen === 'home' ? 'is-on' : ''} onClick={() => setScreen('home')}>
           Басты

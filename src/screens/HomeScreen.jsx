@@ -26,7 +26,7 @@ function formatKazakhDateBadge(dateStr) {
 }
 
 export default function HomeScreen({ setScreen, openDetails }) {
-  const { favIds, readIds } = useFavs();
+  const { readIds } = useFavs();
   const { traditions, featuredId, customEvents } = useAdminData();
 
   const totalCount = traditions.length;
@@ -77,61 +77,63 @@ export default function HomeScreen({ setScreen, openDetails }) {
 
   return (
     <div className="zp-offset">
-      {/* ZeroPrompt Hero бөлімі */}
+      {/* Қазақы ою-өрнекті Hero бөлімі */}
       <section className="zp-hero">
-        <div className="zp-hero__badge">
-          <span>{totalCount} дәстүр</span> · {catCount} санат · Оқу барысы: <span>{percent}%</span>
-        </div>
+        <div className="zp-hero__inner">
+          <div className="zp-hero__badge">
+            ❖ <span>{totalCount} салт-дәстүр</span> · {catCount} санат · Оқу барысы: <span>{percent}%</span> ❖
+          </div>
 
-        <h1>Ұлттық мұра — заманауи цифрлық форматта</h1>
-        <p>
-          Қазақ халқының ғасырлар бойы жалғасып келе жатқан салт-дәстүрлері, аңыз-әңгімелері, ұлттық күйлері мен интерактивті білім жүйесі.
-        </p>
+          <h1>Қазақстан дәстүрлері мен ұлттық жәдігерлері</h1>
+          <p>
+            Қазақ халқының ғасырлар бойы жалғасып келе жатқан салт-дәстүрлері, аңыз-әңгімелері, домбыра күйлері мен ұлттық қолөнер бұйымдары.
+          </p>
 
-        <div className="zp-hero__actions">
-          <button className="zp-btn-primary" onClick={() => setScreen('traditions')}>
-            Каталогты ашу
-          </button>
-          <button className="zp-btn-dark" onClick={openRandom}>
-            Кездейсоқ дәстүр
-          </button>
+          <div className="zp-hero__actions">
+            <button className="zp-oyu-btn" onClick={() => setScreen('traditions')}>
+              Дәстүрлерді көру
+            </button>
+            <button className="zp-btn-dark" onClick={openRandom}>
+              ◈ Кездейсоқ дәстүр
+            </button>
+          </div>
         </div>
       </section>
 
       <div className="main-wrap">
-        {/* ZeroPrompt 4 қадам / артықшылық блогы */}
+        {/* 4 Ұлттық Бұйым / Тұмар карточкасы */}
         <div className="zp-steps">
           <div className="zp-step">
-            <span className="zp-step__ico" style={{ background: '#5b8cff' }}>⌘</span>
+            <span className="zp-step__ico" style={{ background: 'linear-gradient(135deg, #d99b26, #9c5d08)' }}>❖</span>
             <div>
               <h3>{totalCount} салт-дәстүр</h3>
-              <p>Бала тәрбиесінен бастап ұлттық ойындар мен қонақжайлылыққа дейін 8 санат</p>
+              <p>Бала тәрбиесі, үйлену ғұрпы, қонақжайлылық пен ұлттық ойындар жәдігері</p>
             </div>
           </div>
           <div className="zp-step">
-            <span className="zp-step__ico" style={{ background: '#ff7a59' }}>✦</span>
+            <span className="zp-step__ico" style={{ background: 'linear-gradient(135deg, #b84a1e, #7c2d12)' }}>◈</span>
             <div>
               <h3>Білім ұяшығы</h3>
-              <p>Интерактивті флеш-карточкалар арқылы әр дәстүрдің мағынасын тез меңгеріңіз</p>
+              <p>Әрбір дәстүрдің мағынасын тұмар-карточкалар арқылы аударып оқыңыз</p>
             </div>
           </div>
           <div className="zp-step">
-            <span className="zp-step__ico" style={{ background: '#b06bff' }}>◐</span>
+            <span className="zp-step__ico" style={{ background: 'linear-gradient(135deg, #1d9a8e, #0f5e56)' }}>✦</span>
             <div>
-              <h3>Зияткер тесті</h3>
-              <p>7 сұрақтан тұратын викторина арқылы біліміңізді сынап, ұпай жинаңыз</p>
+              <h3>Зияткер сайысы</h3>
+              <p>Ұлттық таным мен әдет-ғұрып бойынша біліміңізді сынап, ұпай жинаңыз</p>
             </div>
           </div>
           <div className="zp-step">
-            <span className="zp-step__ico" style={{ background: '#2fd6a3' }}>♪</span>
+            <span className="zp-step__ico" style={{ background: 'linear-gradient(135deg, #8b5cf6, #4c1d95)' }}>♪</span>
             <div>
-              <h3>Тірі API және күйлер</h3>
-              <p>Wikipedia анықтамасы, кітаптар қоры, мерекелер күнтізбесі және домбыра күйлері</p>
+              <h3>Күйлер мен кітаптар</h3>
+              <p>Құрманғазы мен Тәттімбет күйлері, Wikipedia деректері және мерекелер күнтізбесі</p>
             </div>
           </div>
         </div>
 
-        {/* Сәулелі градиент жиекті «Күннің дәстүрі» блогы */}
+        {/* Күннің дәстүрі (Зергерлік сандықша карточкасы) */}
         {dailyTradition && (
           <div className="zp-beam-card" style={{ marginTop: '36px' }}>
             <div
@@ -146,9 +148,10 @@ export default function HomeScreen({ setScreen, openDetails }) {
                 style={{
                   width: '240px',
                   height: '165px',
-                  borderRadius: '14px',
+                  borderRadius: '20px 4px 20px 4px',
+                  border: '1.5px solid var(--gold)',
                   overflow: 'hidden',
-                  background: '#171718',
+                  background: '#241a12',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -171,24 +174,24 @@ export default function HomeScreen({ setScreen, openDetails }) {
                 <span
                   style={{
                     display: 'inline-block',
-                    background: 'var(--accent)',
-                    color: '#0b0b0c',
+                    background: 'var(--terracotta)',
+                    color: '#fff',
                     fontSize: '12px',
                     fontWeight: 700,
-                    padding: '4px 12px',
-                    borderRadius: '999px',
+                    padding: '4px 14px',
+                    borderRadius: '14px 3px 14px 3px',
                     marginBottom: '10px',
                   }}
                 >
-                  Күннің дәстүрі · Оқылған: {readCount}/{totalCount} ({percent}%)
+                  ❖ Күннің дәстүрі · Оқылған: {readCount}/{totalCount} ({percent}%)
                 </span>
-                <h2 style={{ fontSize: '1.75rem', fontWeight: 600, marginBottom: '8px' }}>
+                <h2 style={{ fontSize: '1.8rem', fontWeight: 700, color: 'var(--gold-bright)', marginBottom: '8px' }}>
                   {dailyTradition.title}
                 </h2>
                 <p style={{ color: 'var(--muted)', marginBottom: '18px', maxWidth: '640px' }}>
                   {dailyTradition.shortDesc}
                 </p>
-                <button className="zp-btn-primary" onClick={() => openDetails(dailyTradition)}>
+                <button className="zp-oyu-btn" onClick={() => openDetails(dailyTradition)}>
                   Толығырақ оқу
                 </button>
               </div>
@@ -196,11 +199,11 @@ export default function HomeScreen({ setScreen, openDetails }) {
           </div>
         )}
 
-        {/* Танымал дәстүрлер каталогы */}
+        {/* Танымал дәстүрлер (Тұмар карточкалар) */}
         <div className="zp-sec-head">
-          <h2>Танымал дәстүрлер</h2>
+          <h2>Танымал дәстүрлер мен бұйымдар</h2>
           <button className="zp-chip" onClick={() => setScreen('traditions')}>
-            Барлығын көру →
+            Барлығын көру ❖
           </button>
         </div>
 
@@ -210,25 +213,27 @@ export default function HomeScreen({ setScreen, openDetails }) {
           ))}
         </div>
 
-        {/* Мәдени лента және Күнтізбе API */}
+        {/* Мәдени лента және Ұлттық күнтізбе */}
         <div
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-            gap: '20px',
+            gap: '22px',
             marginTop: '56px',
           }}
         >
           <div
             style={{
               background: 'var(--surface)',
-              border: '1px solid var(--border)',
-              borderRadius: '20px',
+              border: '1.5px solid var(--border-strong)',
+              borderRadius: '26px 6px 26px 6px',
               padding: '24px',
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px' }}>
-              <h3 style={{ fontSize: '1.2rem', fontWeight: 600 }}>Мәдениет және тарих лентасы</h3>
+              <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--gold-bright)' }}>
+                ❖ Мәдениет және тарих лентасы
+              </h3>
               <span className="zp-chip zp-chip--accent" style={{ height: '26px', fontSize: '11px' }}>
                 Live API
               </span>
@@ -244,7 +249,7 @@ export default function HomeScreen({ setScreen, openDetails }) {
                   style={{
                     textDecoration: 'none',
                     color: 'inherit',
-                    borderRadius: '14px',
+                    borderRadius: '18px 4px 18px 4px',
                     overflow: 'hidden',
                     border: '1px solid var(--border)',
                     background: 'var(--bg)',
@@ -258,8 +263,8 @@ export default function HomeScreen({ setScreen, openDetails }) {
                       style={{
                         height: '92px',
                         background: n.image
-                          ? '#171718'
-                          : 'linear-gradient(135deg, #2a1b5c 0%, #0f3d3a 100%)',
+                          ? '#241a12'
+                          : 'linear-gradient(135deg, #b84a1e 0%, #e5a93c 100%)',
                       }}
                     >
                       {n.image && (
@@ -271,7 +276,7 @@ export default function HomeScreen({ setScreen, openDetails }) {
                       )}
                     </div>
                     <div style={{ padding: '12px' }}>
-                      <div style={{ fontWeight: 600, fontSize: '14px', marginBottom: '4px' }}>
+                      <div style={{ fontWeight: 700, fontSize: '14px', color: 'var(--gold-bright)', marginBottom: '4px' }}>
                         {n.title}
                       </div>
                       <p
@@ -288,7 +293,7 @@ export default function HomeScreen({ setScreen, openDetails }) {
                       </p>
                     </div>
                   </div>
-                  <div style={{ padding: '0 12px 12px', fontSize: '12px', color: 'var(--accent)', fontWeight: 600 }}>
+                  <div style={{ padding: '0 12px 12px', fontSize: '12px', color: 'var(--gold)', fontWeight: 700 }}>
                     Толық оқу ↗
                   </div>
                 </a>
@@ -299,13 +304,15 @@ export default function HomeScreen({ setScreen, openDetails }) {
           <div
             style={{
               background: 'var(--surface)',
-              border: '1px solid var(--border)',
-              borderRadius: '20px',
+              border: '1.5px solid var(--border-strong)',
+              borderRadius: '26px 6px 26px 6px',
               padding: '24px',
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px' }}>
-              <h3 style={{ fontSize: '1.2rem', fontWeight: 600 }}>Ұлттық мерекелер күнтізбесі</h3>
+              <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--gold-bright)' }}>
+                ◈ Ұлттық мерекелер күнтізбесі
+              </h3>
               <span className="zp-chip" style={{ height: '26px', fontSize: '11px' }}>
                 Қазақстан
               </span>
@@ -322,49 +329,49 @@ export default function HomeScreen({ setScreen, openDetails }) {
                       alignItems: 'center',
                       gap: '14px',
                       padding: '10px 12px',
-                      borderRadius: '14px',
+                      borderRadius: '18px 4px 18px 4px',
                       border: '1px solid var(--border)',
                       background: 'var(--bg)',
                     }}
                   >
                     <div
                       style={{
-                        minWidth: '56px',
-                        borderRadius: '10px',
+                        minWidth: '58px',
+                        borderRadius: '14px 3px 14px 3px',
                         overflow: 'hidden',
                         textAlign: 'center',
-                        border: '1px solid var(--border)',
+                        border: '1px solid var(--gold)',
                       }}
                     >
                       <div
                         style={{
-                          background: 'var(--accent)',
-                          color: '#0b0b0c',
+                          background: 'var(--gold)',
+                          color: '#140d07',
                           fontSize: '10px',
-                          fontWeight: 700,
+                          fontWeight: 800,
                           padding: '2px 4px',
                         }}
                       >
                         {info.month}
                       </div>
-                      <div style={{ fontSize: '17px', fontWeight: 700, padding: '3px 0' }}>
+                      <div style={{ fontSize: '17px', fontWeight: 800, padding: '3px 0' }}>
                         {info.day}
                       </div>
                     </div>
 
                     <div style={{ flex: 1 }}>
-                      <div style={{ fontWeight: 600, fontSize: '14px' }}>{h.localName}</div>
+                      <div style={{ fontWeight: 700, fontSize: '14px' }}>{h.localName}</div>
                       <span style={{ fontSize: '12px', color: 'var(--muted)' }}>{h.type}</span>
                     </div>
 
                     <span
                       style={{
                         fontSize: '11.5px',
-                        fontWeight: 600,
+                        fontWeight: 700,
                         padding: '4px 10px',
-                        borderRadius: '999px',
-                        background: 'rgba(200, 255, 90, 0.12)',
-                        color: 'var(--accent)',
+                        borderRadius: '12px 2px 12px 2px',
+                        background: 'rgba(229, 169, 60, 0.16)',
+                        color: 'var(--gold-bright)',
                         whiteSpace: 'nowrap',
                       }}
                     >
@@ -377,25 +384,19 @@ export default function HomeScreen({ setScreen, openDetails }) {
           </div>
         </div>
 
-        {/* ZeroPrompt стиліндегі FAQ аккордеон */}
+        {/* FAQ */}
         <section className="zp-faq">
-          <h2 style={{ textAlign: 'center', fontSize: '1.9rem', fontWeight: 600, marginBottom: '24px' }}>
-            Жиі қойылатын сұрақтар
+          <h2 style={{ textAlign: 'center', fontSize: '1.85rem', fontWeight: 700, color: 'var(--gold-bright)', marginBottom: '24px' }}>
+            ❖ Жиі қойылатын сұрақтар ❖
           </h2>
           <details className="zp-faq__item" open>
-            <summary>«Қазақстан дәстүрлері» платформасы қалай жұмыс істейді? <span>▾</span></summary>
+            <summary>«Қазақстан дәстүрлері» порталы қалай жұмыс істейді? <span>❖</span></summary>
             <p>
               Порталда қазақ халқының 56 салт-дәстүрі 8 тақырыптық санат бойынша жүйеленген. Әр дәстүрдің шығу тарихын оқып, Wikipedia API анықтамасын қарап, «Білім ұяшығы» мен «Зияткер» тесті арқылы біліміңізді тексере аласыз.
             </p>
           </details>
           <details className="zp-faq__item">
-            <summary>Таңдаулылар мен оқу прогресі қайда сақталады? <span>▾</span></summary>
-            <p>
-              Барлық сақталған дәстүрлер мен оқылған материалдар статистикасы браузеріңіздің localStorage жадында сақталады және бетті жаңартқанда жоғалмайды.
-            </p>
-          </details>
-          <details className="zp-faq__item">
-            <summary>Фондық домбыра күйлерін қалай қосуға болады? <span>▾</span></summary>
+            <summary>Фондық домбыра күйлерін қалай қосуға болады? <span>❖</span></summary>
             <p>
               Жоғарғы оң жақ панельдегі «♪ Күй: Өшірулі» батырмасын бассаңыз, Құрманғазы мен Тәттімбеттің күйлері ойнай бастайды, ал ⏭ белгішесі арқылы келесі күйге ауыстыра аласыз.
             </p>
@@ -403,16 +404,16 @@ export default function HomeScreen({ setScreen, openDetails }) {
         </section>
       </div>
 
-      {/* ZeroPrompt стиліндегі сәулелі футер */}
+      {/* Оюлы Футер */}
       <footer className="zp-foot">
         <div className="zp-foot__card">
-          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '24px', marginBottom: '36px' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '24px', marginBottom: '32px' }}>
             <div>
-              <h2 style={{ fontSize: 'clamp(1.6rem, 3.5vw, 2.6rem)', fontWeight: 500, letterSpacing: '-0.03em' }}>
-                Қазақстан дәстүрлері
+              <h2 style={{ fontSize: 'clamp(1.6rem, 3.2vw, 2.4rem)', fontWeight: 700, color: 'var(--gold-bright)' }}>
+                ❖ Қазақстан дәстүрлері
               </h2>
               <p style={{ color: 'var(--muted)', marginTop: '6px' }}>
-                Ұлттық құндылықтар мен мәдени мұраның цифрлық энциклопедиясы
+                Ұлттық құндылықтар мен мәдени жәдігерлердің цифрлық қазынасы
               </p>
             </div>
             <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', alignItems: 'center' }}>
@@ -422,7 +423,7 @@ export default function HomeScreen({ setScreen, openDetails }) {
               <button className="zp-chip" onClick={() => setScreen('about')}>Жоба туралы</button>
             </div>
           </div>
-          <div style={{ borderTop: '1px solid #1d1d1f', paddingTop: '18px', fontSize: '12px', color: '#6f6f75', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
+          <div style={{ borderTop: '1px solid var(--border)', paddingTop: '16px', fontSize: '12px', color: 'var(--muted)', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
             <span>© 2026 Қазақстан дәстүрлері · ALT University</span>
             <span>Абилкайдар Мағжан · Тажбаганбетов Нурдаулет</span>
           </div>
