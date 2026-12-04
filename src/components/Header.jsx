@@ -1,9 +1,11 @@
 ﻿import React, { useState, useEffect, useRef } from 'react';
 import { useFavs } from '../store/FavsContext.jsx';
+import { useAdminData } from '../store/AdminDataContext.jsx';
 import { fetchBackgroundMusic, fetchTodayDateKz } from '../api/extraApis.js';
 
 export default function Header({ screen, setScreen }) {
   const { favIds, dark, setDark } = useFavs();
+  const { isAdmin } = useAdminData() || {};
 
   const [tracks, setTracks] = useState([]);
   const [trackIdx, setTrackIdx] = useState(0);
@@ -67,10 +69,11 @@ export default function Header({ screen, setScreen }) {
   const navItems = [
     { id: 'home', label: 'Басты бет' },
     { id: 'traditions', label: 'Дәстүрлер' },
-    { id: 'cards', label: 'Карточкалар' },
+    { id: 'cards', label: 'Білім ұяшығы' },
     { id: 'favs', label: `Таңдаулылар (${favIds.length})` },
-    { id: 'quiz', label: 'Викторина' },
+    { id: 'quiz', label: 'Зияткер' },
     { id: 'about', label: 'Жоба туралы' },
+    { id: 'admin', label: isAdmin ? 'Админ ✓' : 'Админ' },
   ];
 
   const currentKuiName = tracks[trackIdx]?.title || 'Құрманғазы — Адай';
@@ -95,7 +98,6 @@ export default function Header({ screen, setScreen }) {
           </button>
         ))}
 
-        {/* Қазақша күй батырмасы */}
         <div
           style={{
             display: 'inline-flex',
@@ -137,7 +139,6 @@ export default function Header({ screen, setScreen }) {
           </button>
         </div>
 
-        {/* Жарық / Түнгі режим */}
         <button
           className="theme-btn"
           onClick={() => setDark(!dark)}
@@ -146,7 +147,6 @@ export default function Header({ screen, setScreen }) {
           {dark ? '☀' : '◐'}
         </button>
 
-        {/* Шеткі оң жағында API арқылы бүгінгі күн */}
         {todayDate && (
           <span
             title="Бүгінгі күн (Нақты уақыт API)"

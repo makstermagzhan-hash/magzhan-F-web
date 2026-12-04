@@ -1,6 +1,7 @@
 ﻿import React, { useState, useEffect } from 'react';
-import { TRADITIONS, CATEGORIES } from '../data/traditions.js';
+import { CATEGORIES } from '../data/traditions.js';
 import { useFavs } from '../store/FavsContext.jsx';
+import { useAdminData } from '../store/AdminDataContext.jsx';
 import { fetchTraditionPhoto } from '../api/wikiApi.js';
 import { fetchCulturalNews, fetchKazakhstanCalendar } from '../api/extraApis.js';
 import TraditionCard from '../components/TraditionCard.jsx';
@@ -8,20 +9,23 @@ import Btn from '../components/Btn.jsx';
 
 export default function HomeScreen({ setScreen, openDetails }) {
   const { favIds, readIds } = useFavs();
+  const { traditions, featuredId, customEvents } = useAdminData();
 
-  const totalCount = TRADITIONS.length;
+  const totalCount = traditions.length;
   const catCount = CATEGORIES.length - 1;
   const readCount = readIds.length;
-  const percent = Math.round((readCount / totalCount) * 100);
+  const percent = totalCount ? Math.round((readCount / totalCount) * 100) : 0;
 
-  const dayIndex = new Date().getDate() % totalCount;
-  const dailyTradition = TRADITIONS[dayIndex];
-  const [dailyPhoto, setDailyPhoto] = useState(dailyTradition.image);
+  const dayIndex = totalCount ? new Date().getDate() % totalCount : 0;
+  const dailyTradition =
+    traditions.find((t) => t.id === featuredId) || traditions[dayIndex];
 
+  const [dailyPhoto, setDailyPhoto] = useState(dailyTradition?.image || '');
   const [news, setNews] = useState([]);
   const [holidays, setHolidays] = useState([]);
 
   useEffect(() => {
+    if (!dailyTradition) return;
     let active = true;
     setDailyPhoto(dailyTradition.image);
     fetchTraditionPhoto(
@@ -46,9 +50,12 @@ export default function HomeScreen({ setScreen, openDetails }) {
   }, [dailyTradition]);
 
   const openRandom = () => {
-    const rnd = TRADITIONS[Math.floor(Math.random() * totalCount)];
+    if (!totalCount) return;
+    const rnd = traditions[Math.floor(Math.random() * totalCount)];
     openDetails(rnd);
   };
+
+  const allHolidays = [...(customEvents || []), ...holidays].slice(0, 6);
 
   return (
     <div>
@@ -100,36 +107,38 @@ export default function HomeScreen({ setScreen, openDetails }) {
           </div>
         </div>
 
-        <div className="featured-box">
-          <div
-            className="featured-art"
-            style={{
-              padding: dailyPhoto === dailyTradition.image ? '18px' : '0',
-              overflow: 'hidden',
-            }}
-          >
-            <img
-              src={dailyPhoto}
-              alt={dailyTradition.title}
-              onError={() => setDailyPhoto(dailyTradition.image)}
-              style={
-                dailyPhoto === dailyTradition.image
-                  ? { width: '135px', height: '135px', objectFit: 'contain' }
-                  : { width: '100%', height: '100%', objectFit: 'cover' }
-              }
-            />
+        {dailyTradition && (
+          <div className="featured-box">
+            <div
+              className="featured-art"
+              style={{
+                padding: dailyPhoto === dailyTradition.image ? '18px' : '0',
+                overflow: 'hidden',
+              }}
+            >
+              <img
+                src={dailyPhoto}
+                alt={dailyTradition.title}
+                onError={() => setDailyPhoto(dailyTradition.image)}
+                style={
+                  dailyPhoto === dailyTradition.image
+                    ? { width: '135px', height: '135px', objectFit: 'contain' }
+                    : { width: '100%', height: '100%', objectFit: 'cover' }
+                }
+              />
+            </div>
+            <div style={{ flex: 1, minWidth: '240px' }}>
+              <span className="pill-red">Күннің дәстүрі</span>
+              <h2 style={{ marginBottom: '8px' }}>{dailyTradition.title}</h2>
+              <p style={{ color: 'var(--muted)', marginBottom: '16px' }}>
+                {dailyTradition.shortDesc}
+              </p>
+              <Btn variant="gold" onClick={() => openDetails(dailyTradition)}>
+                Толығырақ оқу
+              </Btn>
+            </div>
           </div>
-          <div style={{ flex: 1, minWidth: '240px' }}>
-            <span className="pill-red">Күннің дәстүрі</span>
-            <h2 style={{ marginBottom: '8px' }}>{dailyTradition.title}</h2>
-            <p style={{ color: 'var(--muted)', marginBottom: '16px' }}>
-              {dailyTradition.shortDesc}
-            </p>
-            <Btn variant="gold" onClick={() => openDetails(dailyTradition)}>
-              Толығырақ оқу
-            </Btn>
-          </div>
-        </div>
+        )}
 
         {/* Мәдени лента және Ұлттық күнтізбе API блоктары */}
         <div
@@ -140,7 +149,6 @@ export default function HomeScreen({ setScreen, openDetails }) {
             marginBottom: '32px',
           }}
         >
-          {/* Мәдениет және тарих лентасы */}
           <div
             style={{
               background: 'var(--card, #131d2b)',
@@ -183,7 +191,6 @@ export default function HomeScreen({ setScreen, openDetails }) {
             )}
           </div>
 
-          {/* Ұлттық мерекелер күнтізбесі */}
           <div
             style={{
               background: 'var(--card, #131d2b)',
@@ -195,11 +202,11 @@ export default function HomeScreen({ setScreen, openDetails }) {
             <h3 style={{ marginBottom: '14px', color: '#d99b26' }}>
               Ұлттық мерекелер күнтізбесі (API)
             </h3>
-            {holidays.length === 0 ? (
+            {allHolidays.length === 0 ? (
               <p style={{ color: 'var(--muted)', fontSize: '0.9rem' }}>Жүктелуде...</p>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                {holidays.map((h, i) => (
+                {allHolidays.map((h, i) => (
                   <div
                     key={i}
                     style={{
@@ -236,7 +243,7 @@ export default function HomeScreen({ setScreen, openDetails }) {
 
         <h2 style={{ marginBottom: '16px' }}>Танымал дәстүрлер</h2>
         <div className="grid">
-          {TRADITIONS.slice(0, 6).map((item) => (
+          {traditions.slice(0, 6).map((item) => (
             <TraditionCard key={item.id} item={item} onSelect={openDetails} />
           ))}
         </div>
