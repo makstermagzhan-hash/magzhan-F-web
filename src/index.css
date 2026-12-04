@@ -684,3 +684,47 @@ textarea {
     grid-template-columns: 1fr;
   }
 }
+
+/* ================= СУРЕТТЕГІДЕЙ ҮЛКЕЙТІЛГЕН АЛТЫН ЖИЕКТІ SIDEBAR ИКОНКАЛАРЫ ================= */
+.zp-sidebar {
+  width: 84px !important;
+}
+
+@media (min-width: 960px) {
+  .zp-offset {
+    padding-left: 84px !important;
+  }
+  .zp-topbar {
+    padding-left: 108px !important;
+  }
+}
+
+.zp-sidebar__logo,
+.zp-side-btn {
+  width: 54px !important;
+  height: 54px !important;
+  border-radius: 20px 4px 20px 4px !important;
+  border: 2px solid var(--gold) !important;
+  background: linear-gradient(145deg, #241910 0%, #140e09 100%) !important;
+  color: var(--gold-bright) !important;
+  box-shadow: 0 6px 18px rgba(229, 169, 60, 0.22) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease !important;
+}
+
+.zp-sidebar__logo:hover,
+.zp-side-btn:hover {
+  transform: scale(1.06) !important;
+  border-color: var(--gold-bright) !important;
+  box-shadow: 0 8px 24px rgba(229, 169, 60, 0.42) !important;
+}
+
+.zp-side-btn.is-on {
+  background: linear-gradient(135deg, #e5a93c 0%, #b86e14 100%) !important;
+  color: #140d07 !important;
+  border-color: #ffd166 !important;
+  box-shadow: 0 8px 24px rgba(229, 169, 60, 0.5) !important;
+}
+
+.zp-side-btn[data-tip]:hover::after {
+  left: 64px !important;
+}

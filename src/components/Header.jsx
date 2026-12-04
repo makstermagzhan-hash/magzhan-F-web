@@ -84,58 +84,104 @@ export default function Header({ screen, setScreen }) {
   return (
     <>
       <aside className="zp-sidebar" aria-label="Негізгі панель">
+        {/* Жоғарғы үлкейтілген Шаңырақ логотипі */}
         <div className="zp-sidebar__logo" onClick={() => setScreen('home')} title="Қазақстан дәстүрлері">
-          <svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="#ffd166" strokeWidth="2">
-            <circle cx="16" cy="16" r="12" />
-            <circle cx="16" cy="16" r="6" />
-            <path d="M10 10L22 22M22 10L10 22M16 4V28M4 16H28" strokeWidth="1.5" />
+          <svg width="32" height="32" viewBox="0 0 36 36" fill="none" stroke="#ffd166" strokeWidth="2.4">
+            <circle cx="18" cy="18" r="13.5" />
+            <circle cx="18" cy="18" r="7" />
+            <path d="M18 4.5V31.5M4.5 18H31.5M8.5 8.5L27.5 27.5M27.5 8.5L8.5 27.5" strokeWidth="2" />
           </svg>
         </div>
 
         <div className="zp-sidebar__icons">
+          {/* Басты бет */}
           <button
+            type="button"
             className={`zp-side-btn ${screen === 'home' ? 'is-on' : ''}`}
             onClick={() => setScreen('home')}
             data-tip="Басты бет"
+            aria-label="Басты бет"
           >
-            ⌂
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+              <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" />
+            </svg>
           </button>
+
+          {/* Дәстүрлер */}
           <button
+            type="button"
             className={`zp-side-btn ${screen === 'traditions' ? 'is-on' : ''}`}
             onClick={() => setScreen('traditions')}
             data-tip="Дәстүрлер"
+            aria-label="Дәстүрлер"
           >
-            ❖
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+              <polygon points="12,3 21,12 12,21 3,12" />
+              <polygon points="12,7.5 16.5,12 12,16.5 7.5,12" />
+            </svg>
           </button>
+
+          {/* Білім ұяшығы */}
           <button
+            type="button"
             className={`zp-side-btn ${screen === 'cards' ? 'is-on' : ''}`}
             onClick={() => setScreen('cards')}
             data-tip="Білім ұяшығы"
+            aria-label="Білім ұяшығы"
           >
-            ◈
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+              <rect x="4" y="5" width="16" height="14" rx="4" />
+              <line x1="4" y1="10" x2="20" y2="10" />
+            </svg>
           </button>
+
+          {/* Зияткер */}
           <button
+            type="button"
             className={`zp-side-btn ${screen === 'quiz' ? 'is-on' : ''}`}
             onClick={() => setScreen('quiz')}
             data-tip="Зияткер"
+            aria-label="Зияткер"
           >
-            ✦
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+              <path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3z" />
+            </svg>
           </button>
+
+          {/* Жоба туралы */}
           <button
+            type="button"
             className={`zp-side-btn ${screen === 'about' ? 'is-on' : ''}`}
             onClick={() => setScreen('about')}
             data-tip="Жоба туралы"
+            aria-label="Жоба туралы"
           >
-            ⓘ
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+              <circle cx="12" cy="12" r="9" />
+              <line x1="12" y1="11" x2="12" y2="16" />
+              <circle cx="12" cy="7.5" r="0.8" fill="currentColor" />
+            </svg>
           </button>
         </div>
 
+        {/* Төменгі режим ауыстырғыш */}
         <button
+          type="button"
           className="zp-side-btn"
           onClick={() => setDark(!dark)}
           data-tip={dark ? 'Күндізгі режим' : 'Түнгі режим'}
+          aria-label="Режимді ауыстыру"
         >
-          {dark ? '☀' : '◐'}
+          {dark ? (
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+              <circle cx="12" cy="12" r="4.5" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+            </svg>
+          ) : (
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          )}
         </button>
       </aside>
 
