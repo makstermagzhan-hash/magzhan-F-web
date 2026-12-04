@@ -7,7 +7,6 @@ export default function Header({ screen, setScreen }) {
   const { favIds, dark, setDark } = useFavs();
   const { currentUser, isAdmin, logoutUser } = useAdminData() || {};
 
-  const [menuOpen, setMenuOpen] = useState(false);
   const [tracks, setTracks] = useState([]);
   const [trackIdx, setTrackIdx] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -23,7 +22,6 @@ export default function Header({ screen, setScreen }) {
     fetchBackgroundMusic().then((list) => {
       if (list && list.length) setTracks(list);
     });
-
     const updateDate = () => {
       fetchTodayDateKz().then((d) => {
         if (d) setTodayDate(d);
@@ -31,7 +29,6 @@ export default function Header({ screen, setScreen }) {
     };
     updateDate();
     const timer = setInterval(updateDate, 60000);
-
     return () => {
       clearInterval(timer);
       if (audioRef.current) {
@@ -72,11 +69,6 @@ export default function Header({ screen, setScreen }) {
     }
   };
 
-  const handleNav = (id) => {
-    setScreen(id);
-    setMenuOpen(false);
-  };
-
   const navItems = [
     { id: 'home', label: 'Басты бет' },
     { id: 'traditions', label: 'Дәстүрлер' },
@@ -84,128 +76,135 @@ export default function Header({ screen, setScreen }) {
     { id: 'favs', label: `Таңдаулылар (${favIds.length})` },
     { id: 'quiz', label: 'Зияткер' },
     { id: 'about', label: 'Жоба туралы' },
-    ...(isAdmin ? [{ id: 'admin', label: 'Админ панелі' }] : []),
+    ...(isAdmin ? [{ id: 'admin', label: 'Админ' }] : []),
   ];
 
   const currentKuiName = tracks[trackIdx]?.title || 'Құрманғазы — Адай';
 
   return (
-    <header className="navbar" style={{ flexWrap: 'wrap' }}>
-      <div className="brand" onClick={() => handleNav('home')}>
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#facc15" strokeWidth="2.2">
-          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
-        </svg>
-        <span>Қазақстан дәстүрлері</span>
-      </div>
+    <>
+      {/* Сол жақ тік Sidebar (Desktop) */}
+      <aside className="zp-sidebar" aria-label="Негізгі панель">
+        <div className="zp-sidebar__logo" onClick={() => setScreen('home')} title="Қазақстан дәстүрлері">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c8ff5a" strokeWidth="2.2">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+          </svg>
+        </div>
 
-      {/* Мобильді экрандағы оң жақ басқару батырмалары */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-        {todayDate && (
-          <span
-            style={{
-              fontSize: '0.8rem',
-              fontWeight: 700,
-              color: '#d99b26',
-              border: '1px solid rgba(217, 155, 38, 0.4)',
-              borderRadius: '999px',
-              padding: '4px 10px',
-              whiteSpace: 'nowrap',
-            }}
-          >
-            {todayDate}
-          </span>
-        )}
-        <button
-          className="theme-btn"
-          onClick={() => setDark(!dark)}
-          title="Тақырыпты ауыстыру"
-        >
-          {dark ? '☀' : '◐'}
-        </button>
-        <button
-          className="burger-btn"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Мәзір"
-        >
-          {menuOpen ? '✕' : '☰'}
-        </button>
-      </div>
-
-      <nav className={`nav-links ${menuOpen ? 'open' : ''}`}>
-        {navItems.map((item) => (
+        <div className="zp-sidebar__icons">
           <button
-            key={item.id}
-            className={`nav-item ${screen === item.id ? 'active' : ''}`}
-            onClick={() => handleNav(item.id)}
+            className={`zp-side-btn ${screen === 'home' ? 'is-on' : ''}`}
+            onClick={() => setScreen('home')}
+            data-tip="Басты бет"
           >
-            {item.label}
-          </button>
-        ))}
-
-        {/* Қазақша күй ойнатқышы */}
-        <div
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '6px',
-            background: 'rgba(217, 155, 38, 0.14)',
-            border: '1px solid rgba(217, 155, 38, 0.45)',
-            borderRadius: '999px',
-            padding: '5px 12px',
-          }}
-        >
-          <button
-            onClick={toggleMusic}
-            style={{
-              background: 'transparent',
-              border: 'none',
-              color: '#d99b26',
-              fontWeight: 700,
-              fontSize: '0.82rem',
-              cursor: 'pointer',
-            }}
-          >
-            {playing ? `Күй: ${currentKuiName}` : 'Күй: Өшірулі'}
+            ⌂
           </button>
           <button
-            onClick={nextTrack}
-            title="Келесі күй"
-            style={{
-              background: 'transparent',
-              border: 'none',
-              color: 'inherit',
-              fontSize: '0.82rem',
-              cursor: 'pointer',
-              opacity: 0.85,
-            }}
+            className={`zp-side-btn ${screen === 'traditions' ? 'is-on' : ''}`}
+            onClick={() => setScreen('traditions')}
+            data-tip="Дәстүрлер каталогы"
           >
-            ⏭
+            ❖
+          </button>
+          <button
+            className={`zp-side-btn ${screen === 'cards' ? 'is-on' : ''}`}
+            onClick={() => setScreen('cards')}
+            data-tip="Білім ұяшығы"
+          >
+            ▤
+          </button>
+          <button
+            className={`zp-side-btn ${screen === 'quiz' ? 'is-on' : ''}`}
+            onClick={() => setScreen('quiz')}
+            data-tip="Зияткер тесті"
+          >
+            ✦
+          </button>
+          <button
+            className={`zp-side-btn ${screen === 'about' ? 'is-on' : ''}`}
+            onClick={() => setScreen('about')}
+            data-tip="Жоба туралы"
+          >
+            ⓘ
           </button>
         </div>
 
-        {/* Кіру / Шығу батырмасы */}
-        {currentUser ? (
-          <button
-            className="nav-item"
-            onClick={() => {
-              logoutUser();
-              handleNav('home');
-            }}
-            style={{ border: '1px solid rgba(217, 155, 38, 0.5)', color: '#d99b26' }}
-          >
-            {currentUser.name} (Шығу)
-          </button>
-        ) : (
-          <button
-            className={`nav-item ${screen === 'admin' ? 'active' : ''}`}
-            onClick={() => handleNav('admin')}
-            style={{ border: '1px solid rgba(217, 155, 38, 0.5)' }}
-          >
-            Кіру
-          </button>
-        )}
+        <button
+          className="zp-side-btn"
+          onClick={() => setDark(!dark)}
+          data-tip={dark ? 'Жарық режим' : 'Қараңғы режим'}
+        >
+          {dark ? '☀' : '◐'}
+        </button>
+      </aside>
+
+      {/* Үстіңгі капсула-навигация */}
+      <header className="zp-topbar">
+        <nav className="zp-pill-nav" aria-label="Бөлімдер">
+          {navItems.map((item) => (
+            <button
+              key={item.id}
+              className={screen === item.id ? 'is-on' : ''}
+              onClick={() => setScreen(item.id)}
+            >
+              {item.label}
+            </button>
+          ))}
+        </nav>
+
+        <div className="zp-topbar__right">
+          {/* Қазақша күй батырмасы */}
+          <div className="zp-chip zp-chip--accent">
+            <span onClick={toggleMusic} style={{ cursor: 'pointer' }}>
+              {playing ? `♪ ${currentKuiName}` : '♪ Күй: Өшірулі'}
+            </span>
+            <span onClick={nextTrack} title="Келесі күй" style={{ cursor: 'pointer', opacity: 0.8 }}>
+              ⏭
+            </span>
+          </div>
+
+          {todayDate && (
+            <span className="zp-chip" title="Алматы уақыты (API)">
+              {todayDate}
+            </span>
+          )}
+
+          {currentUser ? (
+            <button
+              className="zp-chip"
+              onClick={() => {
+                logoutUser();
+                setScreen('home');
+              }}
+            >
+              {currentUser.name} · Шығу
+            </button>
+          ) : (
+            <button className="zp-chip zp-chip--white" onClick={() => setScreen('admin')}>
+              Кіру
+            </button>
+          )}
+        </div>
+      </header>
+
+      {/* Мобильді экранға арналған төменгі капсула-мәзір */}
+      <nav className="zp-mob-nav" aria-label="Мобильді мәзір">
+        <button className={screen === 'home' ? 'is-on' : ''} onClick={() => setScreen('home')}>
+          Басты
+        </button>
+        <button className={screen === 'traditions' ? 'is-on' : ''} onClick={() => setScreen('traditions')}>
+          Дәстүрлер
+        </button>
+        <button className={screen === 'cards' ? 'is-on' : ''} onClick={() => setScreen('cards')}>
+          Ұяшық
+        </button>
+        <button className={screen === 'quiz' ? 'is-on' : ''} onClick={() => setScreen('quiz')}>
+          Зияткер
+        </button>
+        <button className={screen === 'admin' ? 'is-on' : ''} onClick={() => setScreen('admin')}>
+          {isAdmin ? 'Админ' : 'Кіру'}
+        </button>
       </nav>
-    </header>
+    </>
   );
 }

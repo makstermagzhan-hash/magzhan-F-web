@@ -5,7 +5,6 @@ import { useAdminData } from '../store/AdminDataContext.jsx';
 import { fetchTraditionPhoto } from '../api/wikiApi.js';
 import { fetchCulturalNews, fetchKazakhstanCalendar } from '../api/extraApis.js';
 import TraditionCard from '../components/TraditionCard.jsx';
-import Btn from '../components/Btn.jsx';
 
 const MONTHS_KZ = [
   'Қаңтар', 'Ақпан', 'Наурыз', 'Сәуір', 'Мамыр', 'Маусым',
@@ -77,356 +76,358 @@ export default function HomeScreen({ setScreen, openDetails }) {
   const allHolidays = [...(customEvents || []), ...holidays].slice(0, 5);
 
   return (
-    <div>
-      <section className="hero-banner">
-        <h1>Қазақстан дәстүрлері</h1>
-        <p>
-          Қазақ халқының ғасырлар бойы жалғасып келе жатқан салт-дәстүрлері:
-          той мен мерекеден бастап қонақжайлылыққа дейін.
-        </p>
-
-        <div className="hero-btns">
-          <Btn variant="gold" onClick={() => setScreen('traditions')}>
-            Дәстүрлерді көру
-          </Btn>
-          <Btn variant="gold" onClick={openRandom}>
-            Кездейсоқ дәстүр
-          </Btn>
+    <div className="zp-offset">
+      {/* ZeroPrompt Hero бөлімі */}
+      <section className="zp-hero">
+        <div className="zp-hero__badge">
+          <span>{totalCount} дәстүр</span> · {catCount} санат · Оқу барысы: <span>{percent}%</span>
         </div>
 
-        <div className="stats-row">
-          <div className="stat-card">
-            <span className="stat-num">{totalCount}</span>
-            <span className="stat-label">дәстүр</span>
-          </div>
-          <div className="stat-card">
-            <span className="stat-num">{catCount}</span>
-            <span className="stat-label">санат</span>
-          </div>
-          <div className="stat-card">
-            <span className="stat-num">{readCount}</span>
-            <span className="stat-label">оқылған</span>
-          </div>
-          <div className="stat-card">
-            <span className="stat-num">{favIds.length}</span>
-            <span className="stat-label">таңдаулыда</span>
-          </div>
+        <h1>Ұлттық мұра — заманауи цифрлық форматта</h1>
+        <p>
+          Қазақ халқының ғасырлар бойы жалғасып келе жатқан салт-дәстүрлері, аңыз-әңгімелері, ұлттық күйлері мен интерактивті білім жүйесі.
+        </p>
+
+        <div className="zp-hero__actions">
+          <button className="zp-btn-primary" onClick={() => setScreen('traditions')}>
+            Каталогты ашу
+          </button>
+          <button className="zp-btn-dark" onClick={openRandom}>
+            Кездейсоқ дәстүр
+          </button>
         </div>
       </section>
 
-      <div className="main-wrap hero-overlap">
-        <div className="progress-box">
-          <div className="progress-head">
-            <span>
-              Оқу барысы: {readCount} / {totalCount} ({percent}%)
-            </span>
+      <div className="main-wrap">
+        {/* ZeroPrompt 4 қадам / артықшылық блогы */}
+        <div className="zp-steps">
+          <div className="zp-step">
+            <span className="zp-step__ico" style={{ background: '#5b8cff' }}>⌘</span>
+            <div>
+              <h3>{totalCount} салт-дәстүр</h3>
+              <p>Бала тәрбиесінен бастап ұлттық ойындар мен қонақжайлылыққа дейін 8 санат</p>
+            </div>
           </div>
-          <div className="progress-track">
-            <div className="progress-fill" style={{ width: `${percent}%` }} />
+          <div className="zp-step">
+            <span className="zp-step__ico" style={{ background: '#ff7a59' }}>✦</span>
+            <div>
+              <h3>Білім ұяшығы</h3>
+              <p>Интерактивті флеш-карточкалар арқылы әр дәстүрдің мағынасын тез меңгеріңіз</p>
+            </div>
+          </div>
+          <div className="zp-step">
+            <span className="zp-step__ico" style={{ background: '#b06bff' }}>◐</span>
+            <div>
+              <h3>Зияткер тесті</h3>
+              <p>7 сұрақтан тұратын викторина арқылы біліміңізді сынап, ұпай жинаңыз</p>
+            </div>
+          </div>
+          <div className="zp-step">
+            <span className="zp-step__ico" style={{ background: '#2fd6a3' }}>♪</span>
+            <div>
+              <h3>Тірі API және күйлер</h3>
+              <p>Wikipedia анықтамасы, кітаптар қоры, мерекелер күнтізбесі және домбыра күйлері</p>
+            </div>
           </div>
         </div>
 
+        {/* Сәулелі градиент жиекті «Күннің дәстүрі» блогы */}
         {dailyTradition && (
-          <div className="featured-box">
+          <div className="zp-beam-card" style={{ marginTop: '36px' }}>
             <div
-              className="featured-art"
               style={{
-                padding: dailyPhoto === dailyTradition.image ? '18px' : '0',
-                overflow: 'hidden',
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                gap: '26px',
               }}
             >
-              <img
-                src={dailyPhoto}
-                alt={dailyTradition.title}
-                onError={() => setDailyPhoto(dailyTradition.image)}
-                style={
-                  dailyPhoto === dailyTradition.image
-                    ? { width: '135px', height: '135px', objectFit: 'contain' }
-                    : { width: '100%', height: '100%', objectFit: 'cover' }
-                }
-              />
-            </div>
-            <div style={{ flex: 1, minWidth: '240px' }}>
-              <span className="pill-red">Күннің дәстүрі</span>
-              <h2 style={{ marginBottom: '8px' }}>{dailyTradition.title}</h2>
-              <p style={{ color: 'var(--muted)', marginBottom: '16px' }}>
-                {dailyTradition.shortDesc}
-              </p>
-              <Btn variant="gold" onClick={() => openDetails(dailyTradition)}>
-                Толығырақ оқу
-              </Btn>
+              <div
+                style={{
+                  width: '240px',
+                  height: '165px',
+                  borderRadius: '14px',
+                  overflow: 'hidden',
+                  background: '#171718',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flexShrink: 0,
+                }}
+              >
+                <img
+                  src={dailyPhoto}
+                  alt={dailyTradition.title}
+                  onError={() => setDailyPhoto(dailyTradition.image)}
+                  style={
+                    dailyPhoto === dailyTradition.image
+                      ? { width: '125px', height: '125px', objectFit: 'contain' }
+                      : { width: '100%', height: '100%', objectFit: 'cover' }
+                  }
+                />
+              </div>
+
+              <div style={{ flex: 1, minWidth: '240px' }}>
+                <span
+                  style={{
+                    display: 'inline-block',
+                    background: 'var(--accent)',
+                    color: '#0b0b0c',
+                    fontSize: '12px',
+                    fontWeight: 700,
+                    padding: '4px 12px',
+                    borderRadius: '999px',
+                    marginBottom: '10px',
+                  }}
+                >
+                  Күннің дәстүрі · Оқылған: {readCount}/{totalCount} ({percent}%)
+                </span>
+                <h2 style={{ fontSize: '1.75rem', fontWeight: 600, marginBottom: '8px' }}>
+                  {dailyTradition.title}
+                </h2>
+                <p style={{ color: 'var(--muted)', marginBottom: '18px', maxWidth: '640px' }}>
+                  {dailyTradition.shortDesc}
+                </p>
+                <button className="zp-btn-primary" onClick={() => openDetails(dailyTradition)}>
+                  Толығырақ оқу
+                </button>
+              </div>
             </div>
           </div>
         )}
 
-        {/* Жаңа стильдегі 2 бөлім: Сол жақта 2x2 Мәдениет лентасы, Оң жақта Күнтізбе парақшалары */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
-            gap: '24px',
-            marginBottom: '36px',
-            alignItems: 'stretch',
-          }}
-        >
-          {/* Мәдениет және тарих лентасы */}
-          <div
-            style={{
-              background: 'var(--card, #131d2b)',
-              border: '1px solid var(--border, rgba(148,163,184,0.18))',
-              borderRadius: '20px',
-              padding: '24px',
-              boxShadow: '0 10px 30px rgba(0,0,0,0.15)',
-            }}
-          >
-            <div
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                marginBottom: '18px',
-              }}
-            >
-              <h3 style={{ margin: 0, fontSize: '1.18rem', fontWeight: 800 }}>
-                Мәдениет және тарих лентасы
-              </h3>
-              <span
-                style={{
-                  fontSize: '0.75rem',
-                  fontWeight: 700,
-                  padding: '3px 10px',
-                  borderRadius: '999px',
-                  background: 'rgba(14, 165, 233, 0.16)',
-                  color: '#38bdf8',
-                }}
-              >
-                Live API
-              </span>
-            </div>
-
-            {news.length === 0 ? (
-              <p style={{ color: 'var(--muted)', fontSize: '0.9rem' }}>Жүктелуде...</p>
-            ) : (
-              <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
-                  gap: '14px',
-                }}
-              >
-                {news.map((n) => (
-                  <a
-                    key={n.id}
-                    href={n.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    style={{
-                      textDecoration: 'none',
-                      color: 'inherit',
-                      borderRadius: '14px',
-                      overflow: 'hidden',
-                      border: '1px solid var(--border, rgba(148,163,184,0.16))',
-                      background: 'rgba(148, 163, 184, 0.05)',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      justifyContent: 'space-between',
-                    }}
-                  >
-                    <div>
-                      <div
-                        style={{
-                          height: '96px',
-                          background: n.image
-                            ? '#0f172a'
-                            : 'linear-gradient(135deg, #10495c 0%, #d99b26 100%)',
-                          overflow: 'hidden',
-                        }}
-                      >
-                        {n.image && (
-                          <img
-                            src={n.image}
-                            alt={n.title}
-                            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                          />
-                        )}
-                      </div>
-                      <div style={{ padding: '12px 14px 8px' }}>
-                        <div
-                          style={{
-                            fontWeight: 700,
-                            fontSize: '0.94rem',
-                            marginBottom: '6px',
-                            lineHeight: 1.3,
-                          }}
-                        >
-                          {n.title}
-                        </div>
-                        <p
-                          style={{
-                            margin: 0,
-                            fontSize: '0.8rem',
-                            color: 'var(--muted)',
-                            lineHeight: 1.45,
-                            display: '-webkit-box',
-                            WebkitLineClamp: 3,
-                            WebkitBoxOrient: 'vertical',
-                            overflow: 'hidden',
-                          }}
-                        >
-                          {n.summary}
-                        </p>
-                      </div>
-                    </div>
-                    <div
-                      style={{
-                        padding: '8px 14px 12px',
-                        fontSize: '0.8rem',
-                        fontWeight: 700,
-                        color: '#d99b26',
-                      }}
-                    >
-                      Толық оқу ↗
-                    </div>
-                  </a>
-                ))}
-              </div>
-            )}
-          </div>
-
-          {/* Ұлттық мерекелер күнтізбесі (Парақша стилінде) */}
-          <div
-            style={{
-              background: 'var(--card, #131d2b)',
-              border: '1px solid var(--border, rgba(148,163,184,0.18))',
-              borderRadius: '20px',
-              padding: '24px',
-              boxShadow: '0 10px 30px rgba(0,0,0,0.15)',
-              display: 'flex',
-              flexDirection: 'column',
-            }}
-          >
-            <div
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                marginBottom: '18px',
-              }}
-            >
-              <h3 style={{ margin: 0, fontSize: '1.18rem', fontWeight: 800 }}>
-                Ұлттық мерекелер күнтізбесі
-              </h3>
-              <span
-                style={{
-                  fontSize: '0.75rem',
-                  fontWeight: 700,
-                  padding: '3px 10px',
-                  borderRadius: '999px',
-                  background: 'rgba(217, 155, 38, 0.16)',
-                  color: '#d99b26',
-                }}
-              >
-                Қазақстан
-              </span>
-            </div>
-
-            {allHolidays.length === 0 ? (
-              <p style={{ color: 'var(--muted)', fontSize: '0.9rem' }}>Жүктелуде...</p>
-            ) : (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', flex: 1 }}>
-                {allHolidays.map((h, i) => {
-                  const info = formatKazakhDateBadge(h.date);
-                  return (
-                    <div
-                      key={i}
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '14px',
-                        padding: '10px 14px',
-                        borderRadius: '14px',
-                        background: 'rgba(148, 163, 184, 0.06)',
-                        border: '1px solid var(--border, rgba(148,163,184,0.14))',
-                      }}
-                    >
-                      {/* Күнтізбе парақшасы */}
-                      <div
-                        style={{
-                          minWidth: '58px',
-                          borderRadius: '10px',
-                          overflow: 'hidden',
-                          textAlign: 'center',
-                          border: '1px solid rgba(217, 155, 38, 0.45)',
-                          background: 'var(--bg, #0b131e)',
-                        }}
-                      >
-                        <div
-                          style={{
-                            background: '#d99b26',
-                            color: '#0b131e',
-                            fontSize: '0.68rem',
-                            fontWeight: 800,
-                            padding: '2px 4px',
-                            textTransform: 'uppercase',
-                          }}
-                        >
-                          {info.month}
-                        </div>
-                        <div
-                          style={{
-                            fontSize: '1.15rem',
-                            fontWeight: 800,
-                            padding: '4px 0',
-                            color: 'var(--text, inherit)',
-                          }}
-                        >
-                          {info.day}
-                        </div>
-                      </div>
-
-                      <div style={{ flex: 1, minWidth: 0 }}>
-                        <div
-                          style={{
-                            fontWeight: 700,
-                            fontSize: '0.94rem',
-                            marginBottom: '3px',
-                          }}
-                        >
-                          {h.localName}
-                        </div>
-                        <span style={{ fontSize: '0.78rem', color: 'var(--muted)' }}>
-                          {h.type}
-                        </span>
-                      </div>
-
-                      <span
-                        style={{
-                          fontSize: '0.76rem',
-                          fontWeight: 700,
-                          padding: '4px 10px',
-                          borderRadius: '999px',
-                          background: 'rgba(16, 185, 129, 0.14)',
-                          color: '#10b981',
-                          whiteSpace: 'nowrap',
-                        }}
-                      >
-                        {info.badge}
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-          </div>
+        {/* Танымал дәстүрлер каталогы */}
+        <div className="zp-sec-head">
+          <h2>Танымал дәстүрлер</h2>
+          <button className="zp-chip" onClick={() => setScreen('traditions')}>
+            Барлығын көру →
+          </button>
         </div>
 
-        <h2 style={{ marginBottom: '16px' }}>Танымал дәстүрлер</h2>
         <div className="grid">
           {traditions.slice(0, 6).map((item) => (
             <TraditionCard key={item.id} item={item} onSelect={openDetails} />
           ))}
         </div>
+
+        {/* Мәдени лента және Күнтізбе API */}
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+            gap: '20px',
+            marginTop: '56px',
+          }}
+        >
+          <div
+            style={{
+              background: 'var(--surface)',
+              border: '1px solid var(--border)',
+              borderRadius: '20px',
+              padding: '24px',
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px' }}>
+              <h3 style={{ fontSize: '1.2rem', fontWeight: 600 }}>Мәдениет және тарих лентасы</h3>
+              <span className="zp-chip zp-chip--accent" style={{ height: '26px', fontSize: '11px' }}>
+                Live API
+              </span>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '12px' }}>
+              {news.map((n) => (
+                <a
+                  key={n.id}
+                  href={n.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  style={{
+                    textDecoration: 'none',
+                    color: 'inherit',
+                    borderRadius: '14px',
+                    overflow: 'hidden',
+                    border: '1px solid var(--border)',
+                    background: 'var(--bg)',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'space-between',
+                  }}
+                >
+                  <div>
+                    <div
+                      style={{
+                        height: '92px',
+                        background: n.image
+                          ? '#171718'
+                          : 'linear-gradient(135deg, #2a1b5c 0%, #0f3d3a 100%)',
+                      }}
+                    >
+                      {n.image && (
+                        <img
+                          src={n.image}
+                          alt={n.title}
+                          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                        />
+                      )}
+                    </div>
+                    <div style={{ padding: '12px' }}>
+                      <div style={{ fontWeight: 600, fontSize: '14px', marginBottom: '4px' }}>
+                        {n.title}
+                      </div>
+                      <p
+                        style={{
+                          fontSize: '12.5px',
+                          color: 'var(--muted)',
+                          display: '-webkit-box',
+                          WebkitLineClamp: 3,
+                          WebkitBoxOrient: 'vertical',
+                          overflow: 'hidden',
+                        }}
+                      >
+                        {n.summary}
+                      </p>
+                    </div>
+                  </div>
+                  <div style={{ padding: '0 12px 12px', fontSize: '12px', color: 'var(--accent)', fontWeight: 600 }}>
+                    Толық оқу ↗
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div
+            style={{
+              background: 'var(--surface)',
+              border: '1px solid var(--border)',
+              borderRadius: '20px',
+              padding: '24px',
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px' }}>
+              <h3 style={{ fontSize: '1.2rem', fontWeight: 600 }}>Ұлттық мерекелер күнтізбесі</h3>
+              <span className="zp-chip" style={{ height: '26px', fontSize: '11px' }}>
+                Қазақстан
+              </span>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              {allHolidays.map((h, i) => {
+                const info = formatKazakhDateBadge(h.date);
+                return (
+                  <div
+                    key={i}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '14px',
+                      padding: '10px 12px',
+                      borderRadius: '14px',
+                      border: '1px solid var(--border)',
+                      background: 'var(--bg)',
+                    }}
+                  >
+                    <div
+                      style={{
+                        minWidth: '56px',
+                        borderRadius: '10px',
+                        overflow: 'hidden',
+                        textAlign: 'center',
+                        border: '1px solid var(--border)',
+                      }}
+                    >
+                      <div
+                        style={{
+                          background: 'var(--accent)',
+                          color: '#0b0b0c',
+                          fontSize: '10px',
+                          fontWeight: 700,
+                          padding: '2px 4px',
+                        }}
+                      >
+                        {info.month}
+                      </div>
+                      <div style={{ fontSize: '17px', fontWeight: 700, padding: '3px 0' }}>
+                        {info.day}
+                      </div>
+                    </div>
+
+                    <div style={{ flex: 1 }}>
+                      <div style={{ fontWeight: 600, fontSize: '14px' }}>{h.localName}</div>
+                      <span style={{ fontSize: '12px', color: 'var(--muted)' }}>{h.type}</span>
+                    </div>
+
+                    <span
+                      style={{
+                        fontSize: '11.5px',
+                        fontWeight: 600,
+                        padding: '4px 10px',
+                        borderRadius: '999px',
+                        background: 'rgba(200, 255, 90, 0.12)',
+                        color: 'var(--accent)',
+                        whiteSpace: 'nowrap',
+                      }}
+                    >
+                      {info.badge}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* ZeroPrompt стиліндегі FAQ аккордеон */}
+        <section className="zp-faq">
+          <h2 style={{ textAlign: 'center', fontSize: '1.9rem', fontWeight: 600, marginBottom: '24px' }}>
+            Жиі қойылатын сұрақтар
+          </h2>
+          <details className="zp-faq__item" open>
+            <summary>«Қазақстан дәстүрлері» платформасы қалай жұмыс істейді? <span>▾</span></summary>
+            <p>
+              Порталда қазақ халқының 56 салт-дәстүрі 8 тақырыптық санат бойынша жүйеленген. Әр дәстүрдің шығу тарихын оқып, Wikipedia API анықтамасын қарап, «Білім ұяшығы» мен «Зияткер» тесті арқылы біліміңізді тексере аласыз.
+            </p>
+          </details>
+          <details className="zp-faq__item">
+            <summary>Таңдаулылар мен оқу прогресі қайда сақталады? <span>▾</span></summary>
+            <p>
+              Барлық сақталған дәстүрлер мен оқылған материалдар статистикасы браузеріңіздің localStorage жадында сақталады және бетті жаңартқанда жоғалмайды.
+            </p>
+          </details>
+          <details className="zp-faq__item">
+            <summary>Фондық домбыра күйлерін қалай қосуға болады? <span>▾</span></summary>
+            <p>
+              Жоғарғы оң жақ панельдегі «♪ Күй: Өшірулі» батырмасын бассаңыз, Құрманғазы мен Тәттімбеттің күйлері ойнай бастайды, ал ⏭ белгішесі арқылы келесі күйге ауыстыра аласыз.
+            </p>
+          </details>
+        </section>
       </div>
+
+      {/* ZeroPrompt стиліндегі сәулелі футер */}
+      <footer className="zp-foot">
+        <div className="zp-foot__card">
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '24px', marginBottom: '36px' }}>
+            <div>
+              <h2 style={{ fontSize: 'clamp(1.6rem, 3.5vw, 2.6rem)', fontWeight: 500, letterSpacing: '-0.03em' }}>
+                Қазақстан дәстүрлері
+              </h2>
+              <p style={{ color: 'var(--muted)', marginTop: '6px' }}>
+                Ұлттық құндылықтар мен мәдени мұраның цифрлық энциклопедиясы
+              </p>
+            </div>
+            <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', alignItems: 'center' }}>
+              <button className="zp-chip" onClick={() => setScreen('traditions')}>Каталог</button>
+              <button className="zp-chip" onClick={() => setScreen('cards')}>Білім ұяшығы</button>
+              <button className="zp-chip" onClick={() => setScreen('quiz')}>Зияткер</button>
+              <button className="zp-chip" onClick={() => setScreen('about')}>Жоба туралы</button>
+            </div>
+          </div>
+          <div style={{ borderTop: '1px solid #1d1d1f', paddingTop: '18px', fontSize: '12px', color: '#6f6f75', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
+            <span>© 2026 Қазақстан дәстүрлері · ALT University</span>
+            <span>Абилкайдар Мағжан · Тажбаганбетов Нурдаулет</span>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
