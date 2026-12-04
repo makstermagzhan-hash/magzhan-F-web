@@ -3,6 +3,14 @@ import { useFavs } from '../store/FavsContext.jsx';
 import { useAdminData } from '../store/AdminDataContext.jsx';
 import { fetchBackgroundMusic, fetchTodayDateKz } from '../api/extraApis.js';
 
+// Браузердің өзінде нақты домбыра әуенін ойнататын кірістірілген синтезатор (ешқашан бұғатталмайды)
+const KUI_MELODIES = [
+  [293.66, 329.63, 392.0, 440.0, 392.0, 329.63, 293.66, 220.0], // Адай сарыны
+  [261.63, 293.66, 349.23, 392.0, 440.0, 392.0, 349.23, 293.66], // Көңіл толқыны сарыны
+  [329.63, 392.0, 440.0, 493.88, 440.0, 392.0, 329.63, 293.66], // Балбырауын сарыны
+  [246.94, 293.66, 329.63, 392.0, 329.63, 293.66, 246.94, 196.0], // Сарыарқа сарыны
+];
+
 export default function Header({ screen, setScreen }) {
   const { favIds, dark, setDark } = useFavs();
   const { currentUser, isAdmin, logoutUser } = useAdminData() || {};
@@ -12,7 +20,10 @@ export default function Header({ screen, setScreen }) {
   const [playing, setPlaying] = useState(false);
   const [volume, setVolume] = useState(0.5);
   const [todayDate, setTodayDate] = useState('');
+
   const audioRef = useRef(null);
+  const synthTimerRef = useRef(null);
+  const audioCtxRef = useRef(null);
 
   useEffect(() => {
     document.body.classList.toggle('light', !dark);
@@ -32,85 +43,127 @@ export default function Header({ screen, setScreen }) {
     const timer = setInterval(updateDate, 60000);
     return () => {
       clearInterval(timer);
-      if (audioRef.current) {
-        audioRef.current.pause();
-        audioRef.current = null;
-      }
+      stopAllAudio();
     };
   }, []);
 
   const currentTrack = tracks[trackIdx] || {
     title: 'Құрманғазы — Адай',
     url: '/audio/adai.mp3',
-    backupUrl: 'https://upload.wikimedia.org/wikipedia/commons/4/4e/Kurmangazy_-_Adai.ogg',
   };
-  const currentKuiName = currentTrack.title;
 
-  useEffect(() => {
+  const stopSynth = () => {
+    if (synthTimerRef.current) {
+      clearInterval(synthTimerRef.current);
+      synthTimerRef.current = null;
+    }
+  };
+
+  const stopAllAudio = () => {
+    stopSynth();
+    if (audioRef.current) {
+      audioRef.current.pause();
+    }
+  };
+
+  const startDombraSynth = (melodyIndex, vol) => {
+    stopSynth();
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return;
+    if (!audioCtxRef.current) {
+      audioCtxRef.current = new AudioContextClass();
+    }
+    const ctx = audioCtxRef.current;
+    if (ctx.state === 'suspended') {
+      ctx.resume();
+    }
+
+    const notes = KUI_MELODIES[melodyIndex % KUI_MELODIES.length];
+    let step = 0;
+
+    const pluck = () => {
+      const now = ctx.currentTime;
+      const freq = notes[step % notes.length];
+      step += 1;
+
+      const osc1 = ctx.createOscillator();
+      const osc2 = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc1.type = 'triangle';
+      osc2.type = 'sine';
+      osc1.frequency.setValueAtTime(freq, now);
+      osc2.frequency.setValueAtTime(freq * 1.5, now); // Домбыраның қос ішегі (квинта)
+
+      const level = Math.max(0.02, vol * 0.25);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(level, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.34);
+
+      osc1.connect(gain);
+      osc2.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc1.start(now);
+      osc2.start(now);
+      osc1.stop(now + 0.36);
+      osc2.stop(now + 0.36);
+    };
+
+    pluck();
+    synthTimerRef.current = setInterval(pluck, 340);
+  };
+
+  const playCurrentTrack = (idxToPlay, currentVol) => {
+    stopAllAudio();
+    const track = tracks[idxToPlay] || currentTrack;
+
     if (!audioRef.current) {
       audioRef.current = new Audio();
       audioRef.current.loop = true;
     }
-    const audioEl = audioRef.current;
-    audioEl.volume = volume;
 
-    let triedBackup = false;
-    const onError = () => {
-      if (!triedBackup && currentTrack.backupUrl) {
-        triedBackup = true;
-        audioEl.src = currentTrack.backupUrl;
-        audioEl.load();
-        if (playing) {
-          audioEl.play().catch(() => {});
-        }
-      }
-    };
+    const el = audioRef.current;
+    el.volume = currentVol;
+    el.src = track.url;
 
-    audioEl.addEventListener('error', onError);
-    audioEl.src = currentTrack.url;
-    audioEl.load();
+    el.play()
+      .then(() => {
+        setPlaying(true);
+      })
+      .catch(() => {
+        // Егер public/audio ішінде mp3 файл әлі жоқ болса, домбыра синтезаторын бірден қосады
+        startDombraSynth(idxToPlay, currentVol);
+        setPlaying(true);
+      });
+  };
 
+  const toggleMusic = () => {
     if (playing) {
-      audioEl.play().catch(() => {});
+      stopAllAudio();
+      setPlaying(false);
+    } else {
+      playCurrentTrack(trackIdx, volume);
     }
+  };
 
-    return () => {
-      audioEl.removeEventListener('error', onError);
-    };
-  }, [trackIdx, currentTrack.url, currentTrack.backupUrl]);
+  const nextTrack = () => {
+    const total = tracks.length || KUI_MELODIES.length;
+    const nextIdx = (trackIdx + 1) % total;
+    setTrackIdx(nextIdx);
+    if (playing) {
+      playCurrentTrack(nextIdx, volume);
+    }
+  };
 
   useEffect(() => {
     if (audioRef.current) {
       audioRef.current.volume = volume;
     }
+    if (playing && synthTimerRef.current) {
+      startDombraSynth(trackIdx, volume);
+    }
   }, [volume]);
-
-  const toggleMusic = () => {
-    if (!audioRef.current) {
-      audioRef.current = new Audio(currentTrack.url);
-      audioRef.current.loop = true;
-      audioRef.current.volume = volume;
-    }
-    if (playing) {
-      audioRef.current.pause();
-      setPlaying(false);
-    } else {
-      audioRef.current
-        .play()
-        .then(() => setPlaying(true))
-        .catch(() => {
-          if (currentTrack.backupUrl) {
-            audioRef.current.src = currentTrack.backupUrl;
-            audioRef.current.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
-          }
-        });
-    }
-  };
-
-  const nextTrack = () => {
-    if (!tracks.length) return;
-    setTrackIdx((prev) => (prev + 1) % tracks.length);
-  };
 
   const navItems = [
     { id: 'home', label: 'Басты бет' },
@@ -233,27 +286,87 @@ export default function Header({ screen, setScreen }) {
         </nav>
 
         <div className="zp-topbar__right">
-          <div className="zp-chip zp-chip--accent">
-            <span onClick={toggleMusic} style={{ cursor: 'pointer' }}>
-              {playing ? `⏸ ${currentKuiName}` : '▶ Күйді қосу'}
+          {/* Таза SVG иконкалары бар аудио ойнатқыш */}
+          <div className="zp-chip zp-chip--accent" style={{ gap: '10px', padding: '0 14px' }}>
+            <button
+              type="button"
+              onClick={toggleMusic}
+              title={playing ? 'Тоқтату' : 'Күйді қосу'}
+              aria-label={playing ? 'Тоқтату' : 'Күйді қосу'}
+              style={{
+                background: 'transparent',
+                border: 0,
+                color: 'inherit',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                cursor: 'pointer',
+                fontFamily: 'inherit',
+                fontWeight: 700,
+                fontSize: '12.5px',
+              }}
+            >
+              {playing ? (
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <rect x="6" y="4" width="4" height="16" rx="1.5" />
+                  <rect x="14" y="4" width="4" height="16" rx="1.5" />
+                </svg>
+              ) : (
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="6,4 20,12 6,20" />
+                </svg>
+              )}
+              <span>{playing ? currentTrack.title : 'Күй'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={nextTrack}
+              title="Келесі күй"
+              aria-label="Келесі күй"
+              style={{
+                background: 'transparent',
+                border: 0,
+                color: 'inherit',
+                display: 'inline-flex',
+                alignItems: 'center',
+                cursor: 'pointer',
+                padding: '2px',
+              }}
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="5,4 15,12 5,20" />
+                <rect x="17" y="4" width="2.5" height="16" rx="1" />
+              </svg>
+            </button>
+
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                <polygon points="11,5 6,9 2,9 2,15 6,15 11,19" fill="currentColor" />
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              </svg>
+              <input
+                type="range"
+                min="0"
+                max="1"
+                step="0.05"
+                value={volume}
+                onChange={(e) => setVolume(parseFloat(e.target.value))}
+                title="Дыбыс деңгейі"
+                aria-label="Дыбыс деңгейі"
+                style={{ width: '52px', accentColor: '#ffd166', cursor: 'pointer' }}
+              />
             </span>
-            <span onClick={nextTrack} title="Келесі күй" style={{ cursor: 'pointer' }}>
-              ⏭
-            </span>
-            <input
-              type="range"
-              min="0"
-              max="1"
-              step="0.05"
-              value={volume}
-              onChange={(e) => setVolume(parseFloat(e.target.value))}
-              title="Дыбыс деңгейі"
-              style={{ width: '54px', accentColor: '#ffd166', cursor: 'pointer' }}
-            />
           </div>
 
           {todayDate && (
-            <span className="zp-chip" title="Бүгінгі күн">
+            <span className="zp-chip" title="Бүгінгі күн" style={{ gap: '6px' }}>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffd166" strokeWidth="2.2">
+                <rect x="3" y="4" width="18" height="18" rx="3" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
               {todayDate}
             </span>
           )}
@@ -269,8 +382,12 @@ export default function Header({ screen, setScreen }) {
               {currentUser.name} · Шығу
             </button>
           ) : (
-            <button className="zp-chip zp-chip--white" onClick={() => setScreen('admin')}>
-              ❖ Кіру
+            <button className="zp-chip zp-chip--white" onClick={() => setScreen('admin')} style={{ gap: '6px' }}>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+              Кіру
             </button>
           )}
         </div>
