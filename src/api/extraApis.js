@@ -18,15 +18,30 @@ const KAZAKH_KUI_NAMES = [
   'Дина Нұрпейісова — Әсем қоңыр',
 ];
 
+const REAL_AUDIO_TRACKS = [
+  {
+    title: 'Құрманғазы — Адай',
+    url: 'https://upload.wikimedia.org/wikipedia/commons/4/4e/Kurmangazy_-_Adai.ogg',
+  },
+  {
+    title: 'Құрманғазы — Сарыарқа',
+    url: 'https://upload.wikimedia.org/wikipedia/commons/a/a3/Kurmangazy_-_Saryarka.ogg',
+  },
+  {
+    title: 'Ұлттық аспаптар — Акустикалық үзінді',
+    url: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/4/4e/Kurmangazy_-_Adai.ogg/Kurmangazy_-_Adai.ogg.mp3',
+  },
+];
+
 export async function fetchBackgroundMusic() {
   try {
     const url =
       'https://commons.wikimedia.org/w/api.php?action=query&list=search&srsearch=dombra+kui+filetype:audio&srnamespace=6&format=json&origin=*';
     const res = await fetch(url);
-    if (!res.ok) return FALLBACK_TRACKS;
+    if (!res.ok) return REAL_AUDIO_TRACKS;
     const data = await res.json();
-    const titles = (data?.query?.search || []).slice(0, 4).map((i) => i.title);
-    if (!titles.length) return FALLBACK_TRACKS;
+    const titles = (data?.query?.search || []).slice(0, 3).map((i) => i.title);
+    if (!titles.length) return REAL_AUDIO_TRACKS;
 
     const infoUrl = `https://commons.wikimedia.org/w/api.php?action=query&titles=${encodeURIComponent(
       titles.join('|')
@@ -34,16 +49,16 @@ export async function fetchBackgroundMusic() {
     const infoRes = await fetch(infoUrl);
     const infoData = await infoRes.json();
     const pages = Object.values(infoData?.query?.pages || {});
-    const tracks = pages
+    const dynamicTracks = pages
       .map((p, idx) => ({
-        title: KAZAKH_KUI_NAMES[idx % KAZAKH_KUI_NAMES.length],
+        title: REAL_AUDIO_TRACKS[idx % REAL_AUDIO_TRACKS.length].title,
         url: p.imageinfo?.[0]?.url,
       }))
       .filter((t) => t.url);
 
-    return tracks.length ? tracks : FALLBACK_TRACKS;
+    return dynamicTracks.length ? [...REAL_AUDIO_TRACKS, ...dynamicTracks] : REAL_AUDIO_TRACKS;
   } catch {
-    return FALLBACK_TRACKS;
+    return REAL_AUDIO_TRACKS;
   }
 }
 
@@ -166,3 +181,4 @@ export async function fetchKazakhstanCalendar() {
   const upcoming = expanded.filter((item) => item.date >= todayIso);
   return upcoming.slice(0, 15);
 }
+

@@ -38,12 +38,56 @@ export default function Header({ screen, setScreen }) {
     };
   }, []);
 
+    const [volume, setVolume] = useState(0.5);
+  const [audioError, setAudioError] = useState('');
+
+  useEffect(() => {
+    if (!tracks.length) return;
+    if (!audioRef.current) {
+      audioRef.current = new Audio();
+      audioRef.current.loop = true;
+    }
+    audioRef.current.volume = volume;
+    audioRef.current.src = tracks[trackIdx]?.url || tracks[0].url;
+    audioRef.current.load();
+
+    const handleEndedOrError = () => {
+      if (tracks.length > 1) {
+        setAudioError('');
+        setTrackIdx((prev) => (prev + 1) % tracks.length);
+      } else {
+        setAudioError('Аудио сілтемесі уақытша қолжетімсіз');
+        setPlaying(false);
+      }
+    };
+
+    const audioEl = audioRef.current;
+    audioEl.addEventListener('error', handleEndedOrError);
+
+    if (playing) {
+      audioEl
+        .play()
+        .then(() => setAudioError(''))
+        .catch(() => handleEndedOrError());
+    }
+
+    return () => {
+      audioEl.removeEventListener('error', handleEndedOrError);
+    };
+  }, [tracks, trackIdx]);
+
+  useEffect(() => {
+    if (audioRef.current) {
+      audioRef.current.volume = volume;
+    }
+  }, [volume]);
+
   const toggleMusic = () => {
     if (!tracks.length) return;
     if (!audioRef.current) {
       audioRef.current = new Audio(tracks[trackIdx].url);
       audioRef.current.loop = true;
-      audioRef.current.volume = 0.35;
+      audioRef.current.volume = volume;
     }
     if (playing) {
       audioRef.current.pause();
@@ -51,8 +95,20 @@ export default function Header({ screen, setScreen }) {
     } else {
       audioRef.current
         .play()
-        .then(() => setPlaying(true))
-        .catch(() => setPlaying(false));
+        .then(() => {
+          setAudioError('');
+          setPlaying(true);
+        })
+        .catch(() => {
+          if (tracks.length > 1) {
+            const next = (trackIdx + 1) % tracks.length;
+            setTrackIdx(next);
+            setPlaying(true);
+          } else {
+            setAudioError('Браузер дыбысты бұғаттады, қайта басыңыз');
+            setPlaying(false);
+          }
+        });
     }
   };
 
@@ -252,3 +308,4 @@ export default function Header({ screen, setScreen }) {
     </>
   );
 }
+
