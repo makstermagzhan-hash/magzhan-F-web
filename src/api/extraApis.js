@@ -130,37 +130,44 @@ export async function fetchCulturalNews() {
 
 // 4. Күнтізбе API (Алдағы 5 мереке толық шығуы үшін биылғы және келесі жылғы даталарды біріктіреді)
 export async function fetchKazakhstanCalendar() {
-  const year = new Date().getFullYear();
-  const nextYear = year + 1;
-  const customTraditionDays = [
-    { date: `${year}-03-14`, localName: 'Көрісу күні (Амал мерекесі)', type: 'Ұлттық дәстүр' },
-    { date: `${year}-07-05`, localName: 'Ұлттық домбыра күні', type: 'Мәдени мереке' },
-    { date: `${year}-08-10`, localName: 'Абай күні', type: 'Рухани күн' },
-    { date: `${nextYear}-03-14`, localName: 'Көрісу күні (Амал мерекесі)', type: 'Ұлттық дәстүр' },
-    { date: `${nextYear}-07-04`, localName: 'Ұлттық домбыра күні', type: 'Мәдени мереке' },
+  const now = new Date();
+  now.setHours(0, 0, 0, 0);
+  const currentYear = now.getFullYear();
+
+  const baseHolidays = [
+    { md: '12-16', localName: 'Тәуелсіздік күні', type: 'Мемлекеттік мереке' },
+    { md: '01-01', localName: 'Жаңа жыл', type: 'Мемлекеттік мереке' },
+    { md: '03-14', localName: 'Көрісу күні (Амал мерекесі)', type: 'Ұлттық дәстүр' },
+    { md: '03-21', localName: 'Наурыз мейрамы', type: 'Ұлттық мереке' },
+    { md: '03-22', localName: 'Наурыз мейрамы', type: 'Ұлттық мереке' },
+    { md: '03-23', localName: 'Наурыз мейрамы', type: 'Ұлттық мереке' },
+    { md: '05-01', localName: 'Қазақстан халқының бірлігі күні', type: 'Мемлекеттік мереке' },
+    { md: '05-07', localName: 'Отан қорғаушылар күні', type: 'Мемлекеттік мереке' },
+    { md: '05-09', localName: 'Жеңіс күні', type: 'Мемлекеттік мереке' },
+    { md: '06-01', localName: 'Балаларды қорғау күні', type: 'Мерекелік күн' },
+    { md: '06-04', localName: 'ҚР Мемлекеттік рәміздер күні', type: 'Ұлттық күн' },
+    { md: '07-06', localName: 'Астана күні', type: 'Мемлекеттік мереке' },
+    { md: '07-07', localName: 'Ұлттық домбыра күні', type: 'Ұлттық дәстүр' },
+    { md: '08-10', localName: 'Абай күні', type: 'Мерекелік күн' },
+    { md: '08-30', localName: 'ҚР Конституциясы күні', type: 'Мемлекеттік мереке' },
+    { md: '10-25', localName: 'Республика күні', type: 'Ұлттық мереке' },
+    { md: '11-15', localName: 'Ұлттық валюта — Теңге күні', type: 'Ұлттық күн' },
   ];
 
-  let apiHolidays = [];
-  for (const y of [year, nextYear]) {
-    try {
-      const res = await fetch(`https://date.nager.at/api/v3/PublicHolidays/${y}/KZ`);
-      if (res.ok) {
-        const data = await res.json();
-        apiHolidays.push(
-          ...(data || []).map((h) => ({
-            date: h.date,
-            localName: h.localName || h.name,
-            type: 'Мемлекеттік мереке',
-          }))
-        );
-      }
-    } catch {}
+  const expanded = [];
+  for (const y of [currentYear, currentYear + 1]) {
+    for (const h of baseHolidays) {
+      expanded.push({
+        date: `${y}-${h.md}`,
+        localName: h.localName,
+        type: h.type,
+      });
+    }
   }
 
-  const merged = [...apiHolidays, ...customTraditionDays].sort((a, b) =>
-    a.date.localeCompare(b.date)
-  );
-  const todayStr = new Date().toISOString().slice(0, 10);
-  const upcoming = merged.filter((item) => item.date >= todayStr);
-  return (upcoming.length ? upcoming : merged).slice(0, 5);
+  expanded.sort((a, b) => a.date.localeCompare(b.date));
+
+  const todayIso = now.toISOString().slice(0, 10);
+  const upcoming = expanded.filter((item) => item.date >= todayIso);
+  return upcoming.slice(0, 15);
 }
