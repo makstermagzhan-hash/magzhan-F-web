@@ -44,7 +44,7 @@ export function AdminDataProvider({ children }) {
 
   const loginAdmin = (code) => {
     const clean = (code || '').trim();
-    if (clean === 'MAGZHAN2026' || clean === 'admin2026') {
+    if (clean === 'admin2026') {
       setIsAdmin(true);
       sessionStorage.setItem('qaz_admin_auth', 'true');
       return true;

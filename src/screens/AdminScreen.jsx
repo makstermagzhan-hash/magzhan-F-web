@@ -105,7 +105,7 @@ export default function AdminScreen({ setScreen }) {
           <form onSubmit={handleLogin}>
             <input
               type="password"
-              placeholder="Кіру кодын енгізіңіз (мысалы: MAGZHAN2026)"
+              placeholder="Кіру кодын енгізіңіз"
               value={codeInput}
               onChange={(e) => setCodeInput(e.target.value)}
               style={inputStyle}
