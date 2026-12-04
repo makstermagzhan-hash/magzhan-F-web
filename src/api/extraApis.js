@@ -1,5 +1,4 @@
-﻿// 1. Фондық күй/әуен API
-const FALLBACK_TRACKS = [
+﻿const FALLBACK_TRACKS = [
   {
     title: 'Құрманғазы — Адай',
     url: 'https://upload.wikimedia.org/wikipedia/commons/4/4e/Kurmangazy_-_Adai.ogg',
@@ -68,7 +67,6 @@ export async function fetchTodayDateKz() {
   return formatLocal(new Date());
 }
 
-// 2. Салт-дәстүрдің шығу тарихы, аңыздар және кітаптар API
 export async function fetchTraditionOriginsAndBooks(title) {
   const result = { books: [], legends: [] };
   try {
@@ -104,7 +102,6 @@ export async function fetchTraditionOriginsAndBooks(title) {
   return result;
 }
 
-// 3. Мәдениет, тарих және ұлттық шаралар жаңалықтар лентасы
 export async function fetchCulturalNews() {
   try {
     const queries = ['Қазақ мәдениеті', 'Наурыз мейрамы', 'Ұлттық ойындар', 'Айтыс'];
@@ -128,7 +125,6 @@ export async function fetchCulturalNews() {
   }
 }
 
-// 4. Күнтізбе API (Алдағы 5 мереке толық шығуы үшін биылғы және келесі жылғы даталарды біріктіреді)
 export async function fetchKazakhstanCalendar() {
   const now = new Date();
   now.setHours(0, 0, 0, 0);
@@ -166,7 +162,6 @@ export async function fetchKazakhstanCalendar() {
   }
 
   expanded.sort((a, b) => a.date.localeCompare(b.date));
-
   const todayIso = now.toISOString().slice(0, 10);
   const upcoming = expanded.filter((item) => item.date >= todayIso);
   return upcoming.slice(0, 15);
