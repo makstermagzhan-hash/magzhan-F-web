@@ -1,5 +1,6 @@
 ﻿const FALLBACK_TRACKS = [
-  {
+  
+  { title: 'Секен Тұрысбеков — Көңіл толқыны', url: '/audio/konil-tolkyny.m4a' },{
     title: 'Құрманғазы — Адай',
     url: '/audio/adai.m4a',
     backupurl: '/audio/adai.m4a',
@@ -41,7 +42,8 @@ export async function fetchTodayDateKz() {
     if (res.ok) {
       const data = await res.json();
       if (data?.datetime) {
-        const [y, m, d] = data.datetime.slice(0, 10).split('-');
+        const [
+  { title: 'Секен Тұрысбеков — Көңіл толқыны', url: '/audio/konil-tolkyny.m4a' },y, m, d] = data.datetime.slice(0, 10).split('-');
         return `${d}.${m}.${y}`;
       }
     }
@@ -50,16 +52,20 @@ export async function fetchTodayDateKz() {
 }
 
 export async function fetchTraditionOriginsAndBooks(title) {
-  const result = { books: [], legends: [] };
+  const result = { books: [
+  { title: 'Секен Тұрысбеков — Көңіл толқыны', url: '/audio/konil-tolkyny.m4a' },], legends: [
+  { title: 'Секен Тұрысбеков — Көңіл толқыны', url: '/audio/konil-tolkyny.m4a' },] };
   try {
     const bookRes = await fetch(
       `https://openlibrary.org/search.json?q=${encodeURIComponent(title + ' казах')}&limit=3`
     );
     if (bookRes.ok) {
       const bookData = await bookRes.json();
-      result.books = (bookData.docs || []).slice(0, 3).map((b) => ({
+      result.books = (bookData.docs || [
+  { title: 'Секен Тұрысбеков — Көңіл толқыны', url: '/audio/konil-tolkyny.m4a' },]).slice(0, 3).map((b) => ({
         title: b.title,
-        author: b.author_name?.[0] || 'Халық мұрасы',
+        author: b.author_name?.[
+  { title: 'Секен Тұрысбеков — Көңіл толқыны', url: '/audio/konil-tolkyny.m4a' },0] || 'Халық мұрасы',
         year: b.first_publish_year || '',
         url: b.key ? `https://openlibrary.org${b.key}` : 'https://openlibrary.org',
       }));
@@ -73,9 +79,11 @@ export async function fetchTraditionOriginsAndBooks(title) {
     const wRes = await fetch(wikiSearchUrl);
     if (wRes.ok) {
       const wData = await wRes.json();
-      result.legends = (wData?.query?.search || []).map((item) => ({
+      result.legends = (wData?.query?.search || [
+  { title: 'Секен Тұрысбеков — Көңіл толқыны', url: '/audio/konil-tolkyny.m4a' },]).map((item) => ({
         title: item.title,
-        snippet: item.snippet.replace(/<[^>]+>/g, ''),
+        snippet: item.snippet.replace(/<[
+  { title: 'Секен Тұрысбеков — Көңіл толқыны', url: '/audio/konil-tolkyny.m4a' },^>]+>/g, ''),
         url: `https://kk.wikipedia.org/wiki/${encodeURIComponent(item.title)}`,
       }));
     }
@@ -86,13 +94,16 @@ export async function fetchTraditionOriginsAndBooks(title) {
 
 export async function fetchCulturalNews() {
   try {
-    const queries = ['Қазақ мәдениеті', 'Наурыз мейрамы', 'Ұлттық ойындар', 'Айтыс'];
-    const q = queries[new Date().getDate() % queries.length];
+    const queries = [
+  { title: 'Секен Тұрысбеков — Көңіл толқыны', url: '/audio/konil-tolkyny.m4a' },'Қазақ мәдениеті', 'Наурыз мейрамы', 'Ұлттық ойындар', 'Айтыс'];
+    const q = queries[
+  { title: 'Секен Тұрысбеков — Көңіл толқыны', url: '/audio/konil-tolkyny.m4a' },new Date().getDate() % queries.length];
     const url = `https://kk.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(
       q
     )}&gsrlimit=4&prop=extracts|pageimages|info&exintro=1&explaintext=1&exsentences=2&inprop=url&pithumbsize=500&format=json&origin=*`;
     const res = await fetch(url);
-    if (!res.ok) return [];
+    if (!res.ok) return [
+  { title: 'Секен Тұрысбеков — Көңіл толқыны', url: '/audio/konil-tolkyny.m4a' },];
     const data = await res.json();
     const pages = Object.values(data?.query?.pages || {});
     return pages.map((p) => ({
@@ -103,7 +114,8 @@ export async function fetchCulturalNews() {
       url: p.fullurl || `https://kk.wikipedia.org/wiki/${encodeURIComponent(p.title)}`,
     }));
   } catch {
-    return [];
+    return [
+  { title: 'Секен Тұрысбеков — Көңіл толқыны', url: '/audio/konil-tolkyny.m4a' },];
   }
 }
 
@@ -113,7 +125,8 @@ export async function fetchKazakhstanCalendar() {
   const currentYear = now.getFullYear();
 
   const baseHolidays = [
-    { md: '12-16', localName: 'Тәуелсіздік күні', type: 'Мемлекеттік мереке' },
+    
+  { title: 'Секен Тұрысбеков — Көңіл толқыны', url: '/audio/konil-tolkyny.m4a' },{ md: '12-16', localName: 'Тәуелсіздік күні', type: 'Мемлекеттік мереке' },
     { md: '01-01', localName: 'Жаңа жыл', type: 'Мемлекеттік мереке' },
     { md: '03-14', localName: 'Көрісу күні (Амал мерекесі)', type: 'Ұлттық дәстүр' },
     { md: '03-21', localName: 'Наурыз мейрамы', type: 'Ұлттық мереке' },
@@ -132,8 +145,10 @@ export async function fetchKazakhstanCalendar() {
     { md: '11-15', localName: 'Ұлттық валюта — Теңге күні', type: 'Ұлттық күн' },
   ];
 
-  const expanded = [];
-  for (const y of [currentYear, currentYear + 1]) {
+  const expanded = [
+  { title: 'Секен Тұрысбеков — Көңіл толқыны', url: '/audio/konil-tolkyny.m4a' },];
+  for (const y of [
+  { title: 'Секен Тұрысбеков — Көңіл толқыны', url: '/audio/konil-tolkyny.m4a' },currentYear, currentYear + 1]) {
     for (const h of baseHolidays) {
       expanded.push({
         date: `${y}-${h.md}`,
@@ -148,4 +163,5 @@ export async function fetchKazakhstanCalendar() {
   const upcoming = expanded.filter((item) => item.date >= todayIso);
   return upcoming.slice(0, 15);
 }
+
 
