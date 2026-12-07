@@ -441,3 +441,4 @@ export default function HomeScreen({ setScreen, openDetails }) {
     </div>
   );
 }
+
