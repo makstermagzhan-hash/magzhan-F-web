@@ -807,3 +807,167 @@ body.light::before,
   border: 1.5px solid #ffd166 !important;
   box-shadow: 0 6px 20px rgba(229, 169, 60, 0.35) !important;
 }
+
+.kz-modern-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 220px;
+  padding: 20px;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 209, 102, 0.28);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+}
+
+.kz-modern-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 209, 102, 0.72);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.48);
+}
+
+.kz-modern-card__top {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 2;
+}
+
+.kz-modern-card__category {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  background: linear-gradient(135deg, #e85d3f 0%, #c93b2b 100%);
+  box-shadow: 0 4px 12px rgba(201, 59, 43, 0.35);
+}
+
+.kz-modern-card__content {
+  position: relative;
+  z-index: 2;
+  max-width: 72%;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.kz-modern-card__title {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.kz-modern-card__desc {
+  margin: 0 0 18px;
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: rgba(255, 255, 255, 0.84);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.kz-modern-card__actions {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.kz-modern-card__btn {
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.kz-modern-card__btn:active {
+  transform: scale(0.97);
+}
+
+.kz-modern-card__btn--primary {
+  background: linear-gradient(135deg, #ffd166 0%, #e09f24 100%);
+  border: 1px solid #ffe08a;
+  color: #181209;
+}
+
+.kz-modern-card__btn--primary:hover {
+  filter: brightness(1.06);
+}
+
+.kz-modern-card__btn--save {
+  background: rgba(15, 13, 10, 0.65);
+  border: 1px solid rgba(255, 209, 102, 0.45);
+  color: #ffd166;
+}
+
+.kz-modern-card__btn--save:hover {
+  background: rgba(255, 209, 102, 0.16);
+  border-color: #ffd166;
+}
+
+.kz-modern-card__btn--save.is-saved {
+  background: rgba(255, 209, 102, 0.26);
+  border-color: #ffd166;
+  color: #fff6d6;
+}
+
+.kz-modern-card__icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.kz-modern-card__art {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  width: 92px;
+  height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 1;
+  transition: transform 0.28s ease;
+}
+
+.kz-modern-card:hover .kz-modern-card__art {
+  transform: scale(1.06);
+}
+
+.kz-modern-card__art svg,
+.kz-modern-card__svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (max-width: 640px) {
+  .kz-modern-card__content {
+    max-width: 100%;
+  }
+  .kz-modern-card__art {
+    width: 72px;
+    height: 72px;
+    opacity: 0.35;
+  }
+}
