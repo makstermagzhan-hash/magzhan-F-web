@@ -3,12 +3,11 @@ import { useFavs } from '../store/FavsContext.jsx';
 import { useAdminData } from '../store/AdminDataContext.jsx';
 import { fetchBackgroundMusic, fetchTodayDateKz } from '../api/extraApis.js';
 
-// Браузердің өзінде нақты домбыра әуенін ойнататын кірістірілген синтезатор (ешқашан бұғатталмайды)
 const KUI_MELODIES = [
-  [293.66, 329.63, 392.0, 440.0, 392.0, 329.63, 293.66, 220.0], // Адай сарыны
-  [261.63, 293.66, 349.23, 392.0, 440.0, 392.0, 349.23, 293.66], // Көңіл толқыны сарыны
-  [329.63, 392.0, 440.0, 493.88, 440.0, 392.0, 329.63, 293.66], // Балбырауын сарыны
-  [246.94, 293.66, 329.63, 392.0, 329.63, 293.66, 246.94, 196.0], // Сарыарқа сарыны
+  [293.66, 329.63, 392.0, 440.0, 392.0, 329.63, 293.66, 220.0],
+  [261.63, 293.66, 349.23, 392.0, 440.0, 392.0, 349.23, 293.66],
+  [329.63, 392.0, 440.0, 493.88, 440.0, 392.0, 329.63, 293.66],
+  [246.94, 293.66, 329.63, 392.0, 329.63, 293.66, 246.94, 196.0],
 ];
 
 export default function Header({ screen, setScreen }) {
@@ -93,7 +92,7 @@ export default function Header({ screen, setScreen }) {
       osc1.type = 'triangle';
       osc2.type = 'sine';
       osc1.frequency.setValueAtTime(freq, now);
-      osc2.frequency.setValueAtTime(freq * 1.5, now); // Домбыраның қос ішегі (квинта)
+      osc2.frequency.setValueAtTime(freq * 1.5, now);
 
       const level = Math.max(0.02, vol * 0.25);
       gain.gain.setValueAtTime(0.001, now);
@@ -132,7 +131,6 @@ export default function Header({ screen, setScreen }) {
         setPlaying(true);
       })
       .catch(() => {
-        // Егер public/audio ішінде mp3 файл әлі жоқ болса, домбыра синтезаторын бірден қосады
         startDombraSynth(idxToPlay, currentVol);
         setPlaying(true);
       });
@@ -286,7 +284,6 @@ export default function Header({ screen, setScreen }) {
         </nav>
 
         <div className="zp-topbar__right">
-          {/* Таза SVG иконкалары бар аудио ойнатқыш */}
           <div className="zp-chip zp-chip--accent" style={{ gap: '10px', padding: '0 14px' }}>
             <button
               type="button"
