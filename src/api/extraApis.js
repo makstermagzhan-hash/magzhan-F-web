@@ -1,27 +1,21 @@
 ﻿const FALLBACK_TRACKS = [
   {
-    title: 'Құрманғазы — Адай',
-    url: '/audio/adai.m4a',
-    backupurl: '/audio/adai.m4a',
-    yturl: '/audio/adai.m4a',
+    title: 'Күй №1 — Жігерлі күй',
+    url: '/audio/track-1.m4a',
+    backupurl: '/audio/track-1.m4a',
+    yturl: '/audio/track-1.m4a',
   },
   {
-    title: 'Секен Тұрысбеков — Көңіл толқыны',
-    url: '/audio/konil-tolkyny.m4a',
-    backupurl: '/audio/konil-tolkyny.m4a',
-    yturl: '/audio/konil-tolkyny.m4a',
+    title: 'Күй №2 — Сазды толғау',
+    url: '/audio/track-2.m4a',
+    backupurl: '/audio/track-2.m4a',
+    yturl: '/audio/track-2.m4a',
   },
   {
-    title: 'Құрманғазы — Балбырауын',
-    url: '/audio/adai.m4a',
-    backupurl: '/audio/adai.m4a',
-    yturl: '/audio/adai.m4a',
-  },
-  {
-    title: 'Дәуренбек Даумов — Көңіл толқыны',
-    url: '/audio/adai.m4a',
-    backupurl: '/audio/adai.m4a',
-    yturl: '/audio/adai.m4a',
+    title: 'Күй №3 — Ырғақты күй',
+    url: '/audio/track-3.m4a',
+    backupurl: '/audio/track-3.m4a',
+    yturl: '/audio/track-3.m4a',
   },
 ];
 
