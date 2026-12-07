@@ -1189,3 +1189,16 @@ body.light::before,
   border-color: #ffd166;
   color: #fff3c4;
 }
+
+.kz-classic-card__dashed {
+  overflow: hidden;
+  padding: 0;
+}
+
+.kz-classic-card__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}

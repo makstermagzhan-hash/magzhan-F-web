@@ -1,5 +1,20 @@
-﻿import React from 'react';
+﻿import React, { useState } from 'react';
 import { useFavs } from '../store/FavsContext.jsx';
+
+const TRADITION_PHOTOS = {
+  'шілдехана': 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRS-Eo26pnJeSgCBzLCmCLLoxLBWeNknTaVjc0cgb8xoQ&s=10',
+  'бесікке салу': 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRS-Eo26pnJeSgCBzLCmCLLoxLBWeNknTaVjc0cgb8xoQ&s=10',
+};
+
+function getPhotoSrc(card) {
+  if (!card) return '';
+  if (card.photo) return card.photo;
+  if (card.image && typeof card.image === 'string' && (card.image.startsWith('http') || card.image.startsWith('/'))) {
+    return card.image;
+  }
+  const key = String(card.title || '').trim().toLowerCase();
+  return TRADITION_PHOTOS[key] || '';
+}
 
 export default function TraditionCard({ tradition, item, data, onSelect, onOpen, onDetails }) {
   const card = tradition || item || data;
@@ -8,6 +23,9 @@ export default function TraditionCard({ tradition, item, data, onSelect, onOpen,
   const { toggleFav, isFav } = useFavs() || {};
   const id = card.id ?? card.slug ?? card.title;
   const saved = typeof isFav === 'function' ? Boolean(isFav(id)) : false;
+  const [imgError, setImgError] = useState(false);
+
+  const photoSrc = !imgError ? getPhotoSrc(card) : '';
 
   const handleOpen = () => {
     if (typeof onSelect === 'function') onSelect(card);
@@ -30,7 +48,14 @@ export default function TraditionCard({ tradition, item, data, onSelect, onOpen,
       >
         <div className="kz-classic-card__dashed">
           <div className="kz-classic-card__graphic">
-            {card.svgIcon ? (
+            {photoSrc ? (
+              <img
+                src={photoSrc}
+                alt={card.title || ''}
+                className="kz-classic-card__photo"
+                onError={() => setImgError(true)}
+              />
+            ) : card.svgIcon ? (
               card.svgIcon
             ) : (
               <svg viewBox="0 0 120 120" className="kz-classic-card__svg" aria-hidden="true">
