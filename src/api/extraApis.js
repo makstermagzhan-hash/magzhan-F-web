@@ -1,27 +1,27 @@
 ﻿const FALLBACK_TRACKS = [
   {
     title: 'Құрманғазы — Адай',
-    url: '/audio/adai.mp3',
-    backupUrl: 'https://upload.wikimedia.org/wikipedia/commons/4/4e/Kurmangazy_-_Adai.ogg',
-    ytUrl: 'https://www.youtube.com/watch?v=CoafhMRxORw',
+    url: '/audio/adai.m4a',
+    backupurl: '/audio/adai.m4a',
+    yturl: '/audio/adai.m4a',
   },
   {
     title: 'Секен Тұрысбеков — Көңіл толқыны',
-    url: '/audio/konil_tolkyny.mp3',
-    backupUrl: 'https://upload.wikimedia.org/wikipedia/commons/a/a3/Kurmangazy_-_Saryarka.ogg',
-    ytUrl: 'https://www.youtube.com/watch?v=gG-geeJxGgM',
+    url: '/audio/adai.m4a',
+    backupurl: '/audio/adai.m4a',
+    yturl: '/audio/adai.m4a',
   },
   {
     title: 'Құрманғазы — Балбырауын',
-    url: '/audio/balbyrauyn.mp3',
-    backupUrl: 'https://upload.wikimedia.org/wikipedia/commons/4/4e/Kurmangazy_-_Adai.ogg',
-    ytUrl: 'https://www.youtube.com/watch?v=m-680rNFGn8',
+    url: '/audio/adai.m4a',
+    backupurl: '/audio/adai.m4a',
+    yturl: '/audio/adai.m4a',
   },
   {
     title: 'Дәуренбек Даумов — Көңіл толқыны',
-    url: '/audio/konil_tolkyny_dauren.mp3',
-    backupUrl: 'https://upload.wikimedia.org/wikipedia/commons/a/a3/Kurmangazy_-_Saryarka.ogg',
-    ytUrl: 'https://www.youtube.com/watch?v=VFBHmTEqLEM',
+    url: '/audio/adai.m4a',
+    backupurl: '/audio/adai.m4a',
+    yturl: '/audio/adai.m4a',
   },
 ];
 
@@ -148,3 +148,4 @@ export async function fetchKazakhstanCalendar() {
   const upcoming = expanded.filter((item) => item.date >= todayIso);
   return upcoming.slice(0, 15);
 }
+

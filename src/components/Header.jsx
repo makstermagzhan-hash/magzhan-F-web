@@ -61,7 +61,7 @@ export default function Header({ screen, setScreen }) {
 
   const currentTrack = tracks[trackIdx] || {
     title: 'Құрманғазы — Адай',
-    url: '/audio/adai.mp3',
+    url: '/audio/adai.m4a',
   };
 
   const stopSynth = () => {
@@ -423,3 +423,4 @@ export default function Header({ screen, setScreen }) {
     </>
   );
 }
+
