@@ -11,8 +11,15 @@ const KUI_MELODIES = [
 ];
 
 export default function Header({ screen, setScreen }) {
-  const { favIds, dark, setDark } = useFavs();
-  const { currentUser, isAdmin, logoutUser } = useAdminData() || {};
+  const favsCtx = useFavs() || {};
+  const favIds = favsCtx.favIds || [];
+  const dark = favsCtx.dark ?? true;
+  const setDark = favsCtx.setDark || (() => {});
+
+  const adminCtx = useAdminData() || {};
+  const currentUser = adminCtx.currentUser || null;
+  const isAdmin = Boolean(adminCtx.isAdmin);
+  const logoutUser = adminCtx.logoutUser || (() => {});
 
   const [tracks, setTracks] = useState([]);
   const [trackIdx, setTrackIdx] = useState(0);
@@ -30,14 +37,20 @@ export default function Header({ screen, setScreen }) {
   }, [dark]);
 
   useEffect(() => {
-    fetchBackgroundMusic().then((list) => {
-      if (list && list.length) setTracks(list);
-    });
+    Promise.resolve(fetchBackgroundMusic?.())
+      .then((list) => {
+        if (Array.isArray(list) && list.length) setTracks(list);
+      })
+      .catch(() => {});
+
     const updateDate = () => {
-      fetchTodayDateKz().then((d) => {
-        if (d) setTodayDate(d);
-      });
+      Promise.resolve(fetchTodayDateKz?.())
+        .then((d) => {
+          if (d) setTodayDate(String(d));
+        })
+        .catch(() => {});
     };
+
     updateDate();
     const timer = setInterval(updateDate, 60000);
     return () => {

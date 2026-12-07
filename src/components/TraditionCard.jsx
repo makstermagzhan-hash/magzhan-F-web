@@ -1,9 +1,15 @@
 ﻿import React from 'react';
 
 export default function TraditionCard({ tradition, isSaved, onSelect, onToggleSave }) {
+  if (!tradition) return null;
+
+  const mediaStyle = tradition.gradient
+    ? { background: tradition.gradient }
+    : { background: 'linear-gradient(145deg, #13314c 0%, #0d2236 100%)' };
+
   return (
     <article className="tradition-card">
-      <div className="tradition-card__media" style={{ background: tradition.gradient }}>
+      <div className="tradition-card__media" style={mediaStyle}>
         <div className="tradition-card__frame">
           <div className="tradition-card__illustration">
             {tradition.svgIcon ? (
@@ -25,15 +31,15 @@ export default function TraditionCard({ tradition, isSaved, onSelect, onToggleSa
       </div>
 
       <div className="tradition-card__body">
-        <span className="tradition-card__category">{tradition.category}</span>
-        <h3 className="tradition-card__title">{tradition.title}</h3>
-        <p className="tradition-card__description">{tradition.shortDescription}</p>
+        <span className="tradition-card__category">{tradition.category || ''}</span>
+        <h3 className="tradition-card__title">{tradition.title || ''}</h3>
+        <p className="tradition-card__description">{tradition.shortDescription || ''}</p>
 
         <div className="tradition-card__actions">
           <button
             type="button"
             className="tradition-card__btn tradition-card__btn--primary"
-            onClick={() => onSelect(tradition)}
+            onClick={() => onSelect && onSelect(tradition)}
           >
             Толығырақ
           </button>
@@ -41,8 +47,8 @@ export default function TraditionCard({ tradition, isSaved, onSelect, onToggleSa
           <button
             type="button"
             className={`tradition-card__btn tradition-card__btn--secondary ${isSaved ? 'is-saved' : ''}`}
-            onClick={() => onToggleSave(tradition.id)}
-            aria-pressed={isSaved}
+            onClick={() => onToggleSave && onToggleSave(tradition.id)}
+            aria-pressed={Boolean(isSaved)}
           >
             <svg viewBox="0 0 24 24" className="tradition-card__btn-icon" aria-hidden="true">
               <path
