@@ -111,9 +111,31 @@ export async function fetchKazakhstanCalendar() {
   now.setHours(0, 0, 0, 0);
   const currentYear = now.getFullYear();
 
-  const baseHolidays = [
+  const kzTitleMap = {
+    "New Year's Day": 'Жаңа жыл',
+    'International Women’s Day': 'Халықаралық әйелдер күні',
+    'International Women\'s Day': 'Халықаралық әйелдер күні',
+    'Nouruz Meiramy': 'Наурыз мейрамы',
+    'Kazakhstan People Solidarity Day': 'Қазақстан халқының бірлігі күні',
+    'Defender of the Fatherland Day': 'Отан қорғаушылар күні',
+    'Victory Day': 'Жеңіс күні',
+    'Capital City Day': 'Астана күні',
+    'Constitution Day': 'ҚР Конституциясы күні',
+    'Republic Day': 'Республика күні',
+    'Independence Day': 'Тәуелсіздік күні',
+  };
+
+  const nationalExtra = [
+    { md: '03-14', localName: 'Көрісу күні (Амал мерекесі)', type: 'Ұлттық дәстүр' },
+    { md: '07-07', localName: 'Ұлттық домбыра күні', type: 'Ұлттық дәстүр' },
+    { md: '08-10', localName: 'Абай күні', type: 'Мерекелік күн' },
+    { md: '11-15', localName: 'Ұлттық валюта — Теңге күні', type: 'Ұлттық күн' },
+  ];
+
+  const fallbackHolidays = [
     { md: '12-16', localName: 'Тәуелсіздік күні', type: 'Мемлекеттік мереке' },
     { md: '01-01', localName: 'Жаңа жыл', type: 'Мемлекеттік мереке' },
+    { md: '03-08', localName: 'Халықаралық әйелдер күні', type: 'Мемлекеттік мереке' },
     { md: '03-14', localName: 'Көрісу күні (Амал мерекесі)', type: 'Ұлттық дәстүр' },
     { md: '03-21', localName: 'Наурыз мейрамы', type: 'Ұлттық мереке' },
     { md: '03-22', localName: 'Наурыз мейрамы', type: 'Ұлттық мереке' },
@@ -121,8 +143,6 @@ export async function fetchKazakhstanCalendar() {
     { md: '05-01', localName: 'Қазақстан халқының бірлігі күні', type: 'Мемлекеттік мереке' },
     { md: '05-07', localName: 'Отан қорғаушылар күні', type: 'Мемлекеттік мереке' },
     { md: '05-09', localName: 'Жеңіс күні', type: 'Мемлекеттік мереке' },
-    { md: '06-01', localName: 'Балаларды қорғау күні', type: 'Мерекелік күн' },
-    { md: '06-04', localName: 'ҚР Мемлекеттік рәміздер күні', type: 'Ұлттық күн' },
     { md: '07-06', localName: 'Астана күні', type: 'Мемлекеттік мереке' },
     { md: '07-07', localName: 'Ұлттық домбыра күні', type: 'Ұлттық дәстүр' },
     { md: '08-10', localName: 'Абай күні', type: 'Мерекелік күн' },
@@ -131,19 +151,74 @@ export async function fetchKazakhstanCalendar() {
     { md: '11-15', localName: 'Ұлттық валюта — Теңге күні', type: 'Ұлттық күн' },
   ];
 
-  const expanded = [];
-  for (const y of [currentYear, currentYear + 1]) {
-    for (const h of baseHolidays) {
-      expanded.push({
-        date: `${y}-${h.md}`,
-        localName: h.localName,
-        type: h.type,
-      });
+  const items = [];
+  let apiSucceeded = false;
+
+  for (const year of [currentYear, currentYear + 1]) {
+    try {
+      const res = await fetch(`https://date.nager.at/api/v3/PublicHolidays/${year}/KZ`);
+      if (res.ok) {
+        const apiData = await res.json();
+        if (Array.isArray(apiData) && apiData.length > 0) {
+          apiSucceeded = true;
+          for (const h of apiData) {
+            const dateStr = String(h.date || '').slice(0, 10);
+            if (!dateStr) continue;
+            items.push({
+              date: dateStr,
+              localName: kzTitleMap[h.name] || h.localName || h.name,
+              type: 'Мемлекеттік мереке',
+              source: 'Nager.Date API',
+            });
+          }
+          for (const ex of nationalExtra) {
+            items.push({
+              date: `${year}-${ex.md}`,
+              localName: ex.localName,
+              type: ex.type,
+              source: 'Nager.Date API + KZ',
+            });
+          }
+        }
+      }
+    } catch {}
+  }
+
+  if (!apiSucceeded || items.length === 0) {
+    for (const year of [currentYear, currentYear + 1]) {
+      for (const h of fallbackHolidays) {
+        items.push({
+          date: `${year}-${h.md}`,
+          localName: h.localName,
+          type: h.type,
+          source: 'Fallback',
+        });
+      }
     }
   }
 
-  expanded.sort((a, b) => a.date.localeCompare(b.date));
-  const todayIso = now.toISOString().slice(0, 10);
-  const upcoming = expanded.filter((item) => item.date >= todayIso);
+  const uniqueMap = new Map();
+  for (const item of items) {
+    const key = `${item.date}__${item.localName}`;
+    if (!uniqueMap.has(key)) {
+      uniqueMap.set(key, item);
+    }
+  }
+
+  const msPerDay = 1000 * 60 * 60 * 24;
+  const upcoming = Array.from(uniqueMap.values())
+    .map((item) => {
+      const [y, m, d] = item.date.split('-').map(Number);
+      const target = new Date(y, m - 1, d);
+      target.setHours(0, 0, 0, 0);
+      const daysLeft = Math.round((target - now) / msPerDay);
+      return {
+        ...item,
+        daysLeft,
+      };
+    })
+    .filter((item) => item.daysLeft >= 0)
+    .sort((a, b) => a.date.localeCompare(b.date));
+
   return upcoming.slice(0, 15);
 }
